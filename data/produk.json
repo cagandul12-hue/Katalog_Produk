@@ -11,8 +11,16 @@
   "tujuan": [
    "Menabung & transaksi"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Setoran awal Rp500.000 (Tabungan Rupiah)",
+   "Buku tabungan, kartu debit, e-banking, e-statement",
+   "Pilihan lain: Tabungan Rencana mulai Rp100.000, TabunganKu Rp20.000"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "KTP dan NPWP (WNI)"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/mandiri-tabungan"
  },
  {
   "id": "tabbisnis",
@@ -26,8 +34,17 @@
   "tujuan": [
    "Rekening usaha"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Setoran awal min. Rp1 juta",
+   "Saldo harian min. Rp10.000; akhir bulan min. Rp10 juta",
+   "Mendukung 17 mata uang, sweep dan autodebit",
+   "Setor tunai via CDM s.d. Rp100 juta per hari"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Buka online: perorangan, e-KTP, NPWP, smartphone"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/web/guest/tabungan-bisnis"
  },
  {
   "id": "giro",
@@ -41,8 +58,19 @@
   "tujuan": [
    "Rekening usaha"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "15 mata uang; penarikan cek/bilyet giro (Rupiah)",
+   "Setoran awal Rp1.000.000",
+   "Biaya admin Rp25.000/bulan (non-pemerintah)",
+   "e-Statement"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Tidak masuk Daftar Hitam Nasional",
+   "KTP/paspor, NPWP, formulir",
+   "Badan usaha: akta, NIB, NPWP, KTP pengurus"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/giro"
  },
  {
   "id": "deposito",
@@ -57,8 +85,18 @@
   "tujuan": [
    "Investasi"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Setoran min. Rp10 juta (cabang/Kopra)",
+   "Tenor 1, 3, 6, 12, 24 bulan",
+   "Perpanjangan otomatis (ARO)",
+   "Dapat dijadikan agunan kredit"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Sudah punya Tabungan/Giro Mandiri",
+   "KTP dan NPWP; badan usaha: SIUP dan akta"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/deposito-rupiah"
  },
  {
   "id": "ksm",
@@ -73,8 +111,21 @@
    "Renovasi rumah",
    "Pendidikan & kebutuhan lain"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Limit hingga Rp1 miliar, tanpa agunan",
+   "Tenor hingga 15 tahun",
+   "Pencairan sekitar 1 hari setelah dokumen lengkap",
+   "Lewat Livin' (nasabah terpilih): limit s.d. Rp500 juta, bunga mulai 8,25% efektif p.a., bebas provisi"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "WNI berdomisili di Indonesia",
+   "Usia minimal 21 tahun, lunas sebelum usia pensiun",
+   "Penghasilan minimal Rp3 juta",
+   "e-KTP; NPWP untuk limit di atas Rp50 juta",
+   "Slip gaji terakhir (non-payroll); SK pengangkatan (TNI/Polri)"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/ksm"
  },
  {
   "id": "kpr",
@@ -88,8 +139,20 @@
   "tujuan": [
    "Beli rumah"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Rumah, apartemen, ruko, rukan: baru maupun second",
+   "Uang muka mulai 0%",
+   "Tenor s.d. 30 tahun (rumah), 15 tahun (apartemen/ruko/rukan)",
+   "Tersedia Top Up dan Take Over"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "WNI berdomisili di Indonesia, usia min. 21 tahun atau sudah menikah",
+   "Usia saat lunas maks. 55 (pegawai) / 60 (profesional, wiraswasta)",
+   "Pegawai tetap min. 3 bulan; wiraswasta/profesional min. 2 tahun",
+   "Penghasilan payroll min. Rp4–5 juta sesuai wilayah"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/kpr"
  },
  {
   "id": "takeover",
@@ -103,8 +166,16 @@
   "tujuan": [
    "Pindah KPR"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Pindahkan KPR dari bank lain ke Mandiri",
+   "Limit sebesar sisa pinjaman, atau limit baru sesuai perhitungan bank",
+   "Selisih limit baru bisa untuk kebutuhan lain"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Mengikuti syarat umum KPR; konfirmasi ke petugas"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/kpr"
  },
  {
   "id": "multiguna",
@@ -119,8 +190,20 @@
    "Renovasi rumah",
    "Pendidikan & kebutuhan lain"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Pegawai & profesional: s.d. Rp10 miliar, tenor 10 tahun",
+   "Wiraswasta: s.d. Rp2 miliar, tenor 7 tahun",
+   "New booking, take over, dan top up",
+   "Program berlaku untuk aplikasi yang diterima s.d. 31 Desember 2026"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "WNI, usia min. 21 tahun atau sudah menikah",
+   "Usia saat lunas maks. 55 (pegawai) / 60 (profesional, wiraswasta)",
+   "Payroll Mandiri: penghasilan min. Rp5 juta",
+   "Non-payroll/wiraswasta: min. Rp6 juta, usaha min. 2 tahun, NPWP/SPT"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/kpr-mandiri-multiguna"
  },
  {
   "id": "kkb",
@@ -134,8 +217,19 @@
   "tujuan": [
    "Beli kendaraan"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Mobil penumpang, mobil niaga, motor: baru atau bekas",
+   "Mandiri Auto Multiguna: agunan kendaraan sendiri/pasangan",
+   "Tenor hingga 5 tahun"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Nasabah Mandiri minimal 3 bulan",
+   "Usia min. 21 tahun; saat lunas maks. 60 (reguler) / 65 (prioritas)",
+   "Masa kerja/usaha min. 1 tahun",
+   "Penghasilan min. mobil Rp5–6 juta, motor Rp3–4 juta (sesuai wilayah)"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/kkb"
  },
  {
   "id": "kmk",
@@ -149,8 +243,20 @@
   "tujuan": [
    "Modal kerja"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Limit di atas Rp500 juta s.d. Rp25 miliar",
+   "Revolving: maks. 1 tahun, dapat diperpanjang",
+   "Non-revolving: maks. 5 tahun",
+   "Tersedia Rupiah dan valas"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Perorangan WNI atau badan usaha sah",
+   "Rekening koran 6 bulan, NPWP, perizinan usaha",
+   "Dokumen agunan; akta pendirian (badan usaha)"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/kredit-modal-kerja",
+  "min_dana": 1
  },
  {
   "id": "ki",
@@ -164,8 +270,13 @@
   "tujuan": [
    "Investasi usaha"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Pembiayaan barang modal: perluasan, modernisasi, atau proyek baru",
+   "Jangka menengah hingga panjang"
+  ],
+  "ketentuan": "Belum diverifikasi dari halaman resmi. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [],
+  "sumber": ""
  },
  {
   "id": "kum",
@@ -180,8 +291,21 @@
    "Modal kerja",
    "Investasi usaha"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Limit hingga Rp500 juta",
+   "Tenor hingga 5 tahun",
+   "Cicilan bulanan tetap",
+   "Agunan: objek yang dibiayai dan aset tetap"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "KTP-el, KK, akta nikah/cerai (jika ada)",
+   "NPWP untuk limit di atas Rp50 juta",
+   "NIB atau surat keterangan usaha",
+   "Tabungan Rupiah atas nama pemohon"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/kredit-usaha-mikro-mandiri",
+  "max_dana": 0
  },
  {
   "id": "kur",
@@ -196,8 +320,20 @@
    "Modal kerja",
    "Investasi usaha"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Super Mikro s.d. Rp10 juta; Mikro s.d. Rp100 juta; Kecil s.d. Rp500 juta",
+   "Bunga 6%–9% p.a. sesuai sektor dan frekuensi pengajuan",
+   "Tenor hingga 5 tahun"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Usaha produktif berjalan min. 6 bulan",
+   "NIB atau surat keterangan usaha",
+   "e-KTP; NPWP untuk pinjaman di atas Rp50 juta",
+   "Belum pernah menerima kredit komersial di atas Rp20 juta"
+  ],
+  "sumber": "https://bankmandiri.co.id/documents/20143/625741277/KUR-RIPLAY+25112026.pdf/b88371a2-a90b-1a8a-6556-aae754643ff5?t=1795672986991",
+  "max_dana": 0
  },
  {
   "id": "debit",
@@ -212,8 +348,14 @@
   "tujuan": [
    "Menabung & transaksi"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Pilihan Visa dan GPN",
+   "Contactless tanpa PIN s.d. Rp1 juta",
+   "Transaksi online, tarik tunai, dan luar negeri (sesuai jenis kartu)"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [],
+  "sumber": "https://www.bankmandiri.co.id/mandiri-debit"
  },
  {
   "id": "cc",
@@ -227,8 +369,12 @@
   "tujuan": [
    "Belanja non-tunai"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Informasi dan pengajuan di mandirikartukredit.com"
+  ],
+  "ketentuan": "Belum diverifikasi dari halaman resmi. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [],
+  "sumber": ""
  },
  {
   "id": "emoney",
@@ -242,8 +388,15 @@
   "tujuan": [
    "Belanja non-tunai"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Saldo maksimal Rp2 juta",
+   "Top up maks. Rp20 juta per bulan",
+   "Untuk tol, transportasi umum, parkir, dan ritel",
+   "Bisa dimiliki non-nasabah"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [],
+  "sumber": "https://www.bankmandiri.co.id/e-money"
  },
  {
   "id": "reksadana",
@@ -258,8 +411,15 @@
   "tujuan": [
    "Investasi"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Beli lewat Livin' mulai Rp10.000",
+   "Pasar uang, pendapatan tetap, campuran, saham, indeks"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Daftar di menu Investasi Livin' untuk mendapat SID"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/penggunaan-fitur-livin-investasi"
  },
  {
   "id": "obligasi",
@@ -274,8 +434,14 @@
   "tujuan": [
    "Investasi"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "SBN perdana lewat Livin' mulai Rp1 juta"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Memiliki SID (daftar di menu Investasi Livin')"
+  ],
+  "sumber": "https://www.bankmandiri.co.id/penggunaan-fitur-livin-investasi"
  },
  {
   "id": "asuransi",
@@ -290,8 +456,14 @@
   "tujuan": [
    "Perlindungan"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Kerja sama dengan AXA Mandiri",
+   "Akumulasi kekayaan dan perencanaan warisan",
+   "Perlindungan jiwa, kesehatan, dan penyakit kritis"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [],
+  "sumber": "https://www.bankmandiri.co.id/en/wealth-management/bancassurance"
  },
  {
   "id": "livin",
@@ -306,8 +478,15 @@
    "Menabung & transaksi",
    "Belanja non-tunai"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Buka rekening Giro langsung dari aplikasi",
+   "Pantau transaksi real-time dan e-statement",
+   "Investasi reksa dana dan SBN",
+   "Livin' KSM untuk nasabah terpilih"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [],
+  "sumber": "https://www.bankmandiri.co.id/livin/edukasi/cara-buka-rekening-giro"
  },
  {
   "id": "kopra",
@@ -321,8 +500,14 @@
   "tujuan": [
    "Rekening usaha"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Cash management, trade, dan value chain",
+   "Kopra Mobile untuk informasi rekening dan persetujuan transaksi",
+   "Virtual account, cash concentration, rekonsiliasi"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [],
+  "sumber": "https://bankmandiri.co.id/kopra-by-mandiri"
  },
  {
   "id": "merchant",
@@ -336,8 +521,18 @@
   "tujuan": [
    "Terima pembayaran"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Kasir gratis tanpa biaya langganan",
+   "Catat penjualan, cek stok, banyak outlet",
+   "Terima tunai, QRIS, dan kartu (Card Dongle)"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Nasabah Bank Mandiri",
+   "Ponsel Android 10 ke atas, email dan nomor aktif",
+   "Badan usaha juga perlu EDC Mandiri"
+  ],
+  "sumber": "https://bankmandiri.co.id/en/livin-merchant"
  },
  {
   "id": "edc",
@@ -351,7 +546,19 @@
   "tujuan": [
    "Terima pembayaran"
   ],
-  "fitur": [],
-  "ketentuan": "Cek ketentuan terbaru ke petugas."
+  "fitur": [
+   "Kartu debit/kredit dan contactless",
+   "QRIS dan Alipay",
+   "Pembayaran tagihan dan token listrik",
+   "Konversi mata uang (DCC)"
+  ],
+  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "syarat": [
+   "Nasabah Bank Mandiri dengan KTP",
+   "SIUP/TDP/TDUP/NIB atau surat usaha",
+   "Akta pendirian (badan usaha)",
+   "Formulir aplikasi merchant"
+  ],
+  "sumber": "https://bankmandiri.co.id/edc"
  }
 ]
