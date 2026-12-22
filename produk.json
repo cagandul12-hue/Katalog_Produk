@@ -1,0 +1,185 @@
+{
+  "kategori": [
+    {
+      "nama": "Retail",
+      "ikon": "🏠",
+      "deskripsi": "Pembiayaan untuk kebutuhan pribadi dan keluarga."
+    },
+    {
+      "nama": "UMKM",
+      "ikon": "🏪",
+      "deskripsi": "Modal untuk usaha mikro dan kecil."
+    },
+    {
+      "nama": "SME",
+      "ikon": "🏭",
+      "deskripsi": "Pembiayaan untuk usaha yang sedang berkembang."
+    }
+  ],
+  "produk": [
+    {
+      "id": "ksm",
+      "kategori": "Retail",
+      "nama": "Kredit Serbaguna Mandiri (KSM)",
+      "ringkasan": "Kredit tanpa agunan untuk berbagai keperluan.",
+      "untuk": "Pegawai dan pensiunan",
+      "limit": "Cek ketentuan terbaru",
+      "tenor": "Cek ketentuan terbaru",
+      "bunga": "Cek ketentuan terbaru",
+      "fitur": [
+        "Tanpa agunan",
+        "Bisa untuk berbagai keperluan"
+      ],
+      "syarat": [
+        "WNI dan memiliki e-KTP",
+        "Memenuhi batas usia sesuai ketentuan bank",
+        "Riwayat kredit baik (SLIK OJK)",
+        "Memiliki penghasilan tetap"
+      ],
+      "dokumen": [
+        "KTP",
+        "Kartu Keluarga",
+        "NPWP (sesuai ketentuan)",
+        "Slip gaji",
+        "Surat keterangan kerja",
+        "Rekening koran"
+      ]
+    },
+    {
+      "id": "kpr",
+      "kategori": "Retail",
+      "nama": "Mandiri KPR",
+      "ringkasan": "Pembiayaan untuk memiliki rumah.",
+      "untuk": "Karyawan, profesional, wiraswasta",
+      "limit": "Cek ketentuan terbaru",
+      "tenor": "Cek ketentuan terbaru",
+      "bunga": "Cek ketentuan terbaru",
+      "fitur": [
+        "Untuk rumah baru atau bekas",
+        "Angsuran bulanan"
+      ],
+      "syarat": [
+        "WNI dan memiliki e-KTP",
+        "Memenuhi batas usia sesuai ketentuan bank",
+        "Riwayat kredit baik (SLIK OJK)",
+        "Memiliki penghasilan tetap"
+      ],
+      "dokumen": [
+        "KTP",
+        "Kartu Keluarga",
+        "NPWP (sesuai ketentuan)",
+        "Slip gaji",
+        "Surat keterangan kerja",
+        "Rekening koran",
+        "Dokumen properti"
+      ]
+    },
+    {
+      "id": "kur",
+      "kategori": "UMKM",
+      "nama": "Kredit Usaha Rakyat (KUR)",
+      "ringkasan": "Kredit program pemerintah untuk usaha produktif.",
+      "untuk": "Pelaku UMKM",
+      "limit": "Cek ketentuan terbaru",
+      "tenor": "Cek ketentuan terbaru",
+      "bunga": "Cek ketentuan terbaru",
+      "fitur": [
+        "Modal kerja atau investasi",
+        "Bunga bersubsidi"
+      ],
+      "syarat": [
+        "WNI dan memiliki e-KTP",
+        "Memenuhi batas usia sesuai ketentuan bank",
+        "Riwayat kredit baik (SLIK OJK)",
+        "Memiliki usaha produktif yang sudah berjalan"
+      ],
+      "dokumen": [
+        "KTP",
+        "Kartu Keluarga",
+        "NPWP (sesuai ketentuan)",
+        "Surat izin atau keterangan usaha"
+      ]
+    },
+    {
+      "id": "kum",
+      "kategori": "UMKM",
+      "nama": "Kredit Usaha Mikro (KUM)",
+      "ringkasan": "Modal kerja atau investasi untuk usaha mikro.",
+      "untuk": "Pelaku usaha mikro",
+      "limit": "Hingga Rp500 juta",
+      "tenor": "Hingga 5 tahun",
+      "bunga": "Cek ketentuan terbaru",
+      "fitur": [
+        "Angsuran tetap setiap bulan",
+        "Proses praktis"
+      ],
+      "syarat": [
+        "WNI dan memiliki e-KTP",
+        "Memenuhi batas usia sesuai ketentuan bank",
+        "Riwayat kredit baik (SLIK OJK)",
+        "Memiliki usaha produktif yang sudah berjalan"
+      ],
+      "dokumen": [
+        "KTP",
+        "Kartu Keluarga",
+        "NPWP (sesuai ketentuan)",
+        "Surat izin atau keterangan usaha"
+      ]
+    },
+    {
+      "id": "kmk",
+      "kategori": "SME",
+      "nama": "Kredit Modal Kerja",
+      "ringkasan": "Menjaga kelancaran operasional usaha.",
+      "untuk": "Usaha kecil dan menengah",
+      "limit": "Cek ketentuan terbaru",
+      "tenor": "Cek ketentuan terbaru",
+      "bunga": "Cek ketentuan terbaru",
+      "fitur": [
+        "Untuk persediaan dan piutang",
+        "Skema disesuaikan arus kas"
+      ],
+      "syarat": [
+        "WNI dan memiliki e-KTP",
+        "Memenuhi batas usia sesuai ketentuan bank",
+        "Riwayat kredit baik (SLIK OJK)",
+        "Memiliki usaha produktif yang sudah berjalan"
+      ],
+      "dokumen": [
+        "KTP",
+        "Kartu Keluarga",
+        "NPWP (sesuai ketentuan)",
+        "Surat izin atau keterangan usaha",
+        "Laporan keuangan"
+      ]
+    },
+    {
+      "id": "ki",
+      "kategori": "SME",
+      "nama": "Kredit Investasi",
+      "ringkasan": "Pembelian aset untuk memperbesar usaha.",
+      "untuk": "Usaha kecil dan menengah",
+      "limit": "Cek ketentuan terbaru",
+      "tenor": "Cek ketentuan terbaru",
+      "bunga": "Cek ketentuan terbaru",
+      "fitur": [
+        "Untuk mesin, kendaraan, atau tempat usaha",
+        "Jangka menengah hingga panjang"
+      ],
+      "syarat": [
+        "WNI dan memiliki e-KTP",
+        "Memenuhi batas usia sesuai ketentuan bank",
+        "Riwayat kredit baik (SLIK OJK)",
+        "Memiliki usaha produktif yang sudah berjalan"
+      ],
+      "dokumen": [
+        "KTP",
+        "Kartu Keluarga",
+        "NPWP (sesuai ketentuan)",
+        "Surat izin atau keterangan usaha",
+        "Laporan keuangan",
+        "Rencana investasi"
+      ]
+    }
+  ]
+}
