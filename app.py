@@ -6,6 +6,7 @@ import streamlit as st
 ROOT = Path(__file__).parent
 baca = lambda n: json.loads((ROOT / "data" / n).read_text(encoding="utf-8"))
 PRODUK, INFO = baca("produk.json"), baca("info.json")
+GARIS = {"tabungan":"account_balance_wallet","tabbisnis":"account_balance_wallet","giro":"task","deposito":"savings","ksm":"person","kpr":"home","takeover":"home_work","multiguna":"real_estate_agent","kkb":"directions_car","kmk":"work","ki":"bar_chart","kum":"storefront","kur":"handshake","debit":"credit_card","cc":"credit_card","emoney":"contactless","reksadana":"trending_up","obligasi":"receipt_long","asuransi":"shield","livin":"smartphone","kopra":"business_center","merchant":"point_of_sale","edc":"point_of_sale"}
 IKON = {"Simpanan":"👛","Kredit Retail":"🏠","UMKM & SME":"🏪","Kartu":"💳","Investasi & Asuransi":"📈","Digital & Merchant":"📱"}
 
 st.set_page_config(page_title="PINTAR Mandiri", page_icon="💡", layout="wide")
@@ -22,6 +23,14 @@ st.markdown("""<style>
 .st-key-rekom {background:#F5A623; border-radius:16px; padding:22px}
 [class*="st-key-kartu"] {background:#fff; border-radius:14px; box-shadow:0 2px 8px #00000010}
 .kaki {text-align:center; color:#6b7890; font-size:.85rem; border-top:1px solid #dde3ee; margin-top:32px; padding:18px}
+.stApp {scroll-behavior:smooth}
+.bantu {position:fixed; right:16px; bottom:70px; z-index:99; background:#003D84; color:#fff!important; padding:12px 20px; border-radius:14px; text-decoration:none!important; box-shadow:0 4px 14px #0004}
+.judul {color:#003D84; font-size:2rem; font-weight:800; line-height:1.25}
+.st-key-badan {background:linear-gradient(135deg,#eef4ff,#fff); border-radius:18px; padding:28px; box-shadow:0 2px 8px #00000010}
+.st-key-kk {background:linear-gradient(110deg,#003D84,#0d6fd1); border-radius:16px; padding:28px}
+.st-key-kk p, .st-key-kk h3 {color:#fff}
+.st-key-banner {background:#003D84; border-radius:14px; padding:20px}
+.st-key-banner p {color:#fff}
 </style>""", unsafe_allow_html=True)
 tulis = lambda h: st.markdown(h, unsafe_allow_html=True)
 
@@ -42,15 +51,18 @@ def tombol_wa(pic, label, key, pesan=""):
 
 def kartu(p, awalan, pesan_wa=False):
     with st.container(border=True, key=f"kartu_{awalan}_{p['id']}"):
-        st.markdown(f"**{IKON[p['grup']]} {p['nama']}**")
+        st.markdown(f":blue[:material/{GARIS[p['id']]}:] **{p['nama']}**")
         st.caption(p["deskripsi"])
+        if pesan_wa:
+            for f in p["fitur"][:3]:
+                st.markdown(f":orange[:material/check:] {f}")
         st.button("Lihat detail produk", key=f"{awalan}_{p['id']}", on_click=pindah, kwargs={"produk": p["id"]})
         if pesan_wa:
             tombol_wa(INFO["pic"][0], "Hubungi PIC", f"wa_{p['id']}", f"Halo, saya ingin tanya tentang {p['nama']}.")
 
 logo = gambar("logo.png")
 merek = f'<img src="data:image/png;base64,{logo}" height="36">' if logo else "<b>PINTAR Mandiri</b>"
-tulis(f'<div class="atas">{merek}<span>🏢 {e(INFO["cabang"])}</span></div>')
+tulis(f'<div class="atas" id="atas">{merek}</div>')
 q = st.query_params
 detail = next((p for p in PRODUK if p["id"] == q.get("produk")), None)
 
@@ -65,7 +77,7 @@ if detail:
     tombol_wa(INFO["pic"][0], "Hubungi PIC", "wa_detail", f"Halo, saya ingin tanya tentang {detail['nama']}.")
 
 elif q.get("hal") == "rekomendasi":
-    st.button("← Beranda", on_click=pindah)
+    st.button("Beranda", on_click=pindah, icon=":material/chevron_left:")
     st.title("Rekomendasi Produk")
     st.write("Isi kebutuhanmu untuk menemukan produk yang sesuai.")
     kiri, kanan = st.columns([1, 2], gap="large")
@@ -92,6 +104,9 @@ elif q.get("hal") == "rekomendasi":
             if i == 0:
                 st.markdown("⭐ **Paling sesuai**")
             kartu(p, "rek", pesan_wa=True)
+        with st.container(key="banner"):
+            st.write("**Butuh bantuan menentukan produk yang tepat?** Hubungi PIC Sales kami untuk konsultasi.")
+            tombol_wa(INFO["pic"][0], "Hubungi PIC Sales", "wa_banner")
         st.caption("Rekomendasi ini panduan awal, bukan persetujuan produk.")
 
 else:
@@ -100,23 +115,51 @@ else:
     tulis(f'<div class="hero" style="{latar}"><h1>PINTAR Mandiri</h1><h3>Pusat Informasi Produk &amp; Layanan Terpadu Mandiri</h3>'
           '<p>Temukan produk simpanan, kredit, kartu, investasi, asuransi, digital &amp; merchant yang sesuai dengan kebutuhanmu.</p>'
           '<p>⚡ <b>Cepat &amp; mudah</b> &nbsp; ✅ <b>Tepat &amp; relevan</b></p></div>')
-    with st.container(key="rekom"):
-        st.markdown("**Bingung pilih produk?**")
+    tulis('<a class="bantu" href="#pic" target="_self">🎧 <b>Butuh Bantuan?</b><br>Hubungi PIC Sales kami</a>')
+    st.header("Kategori Produk")
+    cari = lambda *ids: [p for i in ids for p in PRODUK if p["id"] == i]
+    with st.container(key="badan"):
+        teks, *dua = st.columns([1.2, 1, 1], gap="medium")
+        teks.markdown('<p><b>● REKENING BADAN</b></p><div class="judul">Kelola Keuangan Bisnis Lebih Mudah &amp; Aman</div><p>Solusi rekening untuk mendukung aktivitas bisnis perusahaan Anda.</p>', unsafe_allow_html=True)
+        for kolom, p in zip(dua, cari("tabbisnis", "giro")):
+            with kolom:
+                kartu(p, "badan")
+    def bagian(judul, ikon, sub, daftar):
+        with st.container(border=True, key=f"kartu_grup_{daftar[0]['id']}"):
+            st.subheader(f":orange[:material/{ikon}:] {judul}")
+            st.caption(sub)
+            kolom = st.columns(2)
+            for i, p in enumerate(daftar):
+                with kolom[i % 2]:
+                    kartu(p, "home")
+    bagian("Kredit Retail", "shopping_basket", "Solusi pembiayaan untuk kebutuhan pribadi Anda", cari("ksm","kpr","takeover","multiguna","kkb"))
+    bagian("UMKM & SME", "storefront", "Solusi pembiayaan untuk usaha Anda", cari("kmk","ki","kum","kur","edc","merchant"))
+    bagian("Simpanan", "savings", "Simpan dan kelola dana", cari("tabungan","deposito"))
+    bagian("Kartu", "credit_card", "Transaksi lebih praktis", cari("debit","emoney"))
+    bagian("Investasi & Asuransi", "trending_up", "Kembangkan dan lindungi aset", cari("reksadana","obligasi","asuransi"))
+    bagian("Digital", "smartphone", "Layanan perbankan digital", cari("livin","kopra"))
+    tulis('<div id="pic"></div>')
+    biru, kontak = st.columns([2, 1])
+    with biru.container(key="kk"):
+        st.write("EKSPLORASI")
+        st.subheader("Kartu Kredit Mandiri")
+        st.write("mandirikartukredit.com")
+        st.link_button("Kunjungi Sekarang", "https://mandirikartukredit.com")
+    with kontak.container(border=True, key="kartu_pic"):
+        st.markdown("**HUBUNGI PIC SALES**")
+        for i, pic in enumerate(INFO["pic"]):
+            st.markdown(f"**{pic['nama']}**  \n{pic['jabatan']}")
+            tombol_wa(pic, ":material/chat: WhatsApp", f"pic_{i}")
+    oranye, bantuan = st.columns(2)
+    with oranye.container(key="rekom"):
+        st.markdown("**BINGUNG PILIH PRODUK?**")
         st.subheader("Rekomendasi Produk")
         st.write("Isi kebutuhan, kami carikan produk terbaik")
         st.button("Coba Sekarang", on_click=pindah, kwargs={"hal": "rekomendasi"})
-    st.header("Kategori produk")
-    for grup, ikon in IKON.items():
-        with st.container(border=True, key=f"kartu_grup_{list(IKON).index(grup)}"):
-            st.subheader(f"{ikon} {grup}")
-            kolom = st.columns(2)
-            for i, p in enumerate(x for x in PRODUK if x["grup"] == grup):
-                with kolom[i % 2]:
-                    kartu(p, "home")
-    st.header("Hubungi PIC Sales")
-    for i, (kolom, pic) in enumerate(zip(st.columns(len(INFO["pic"])), INFO["pic"])):
-        with kolom.container(border=True, key=f"kartu_pic_{i}"):
-            st.markdown(f"**{pic['nama']}**  \n{pic['jabatan']}")
-            tombol_wa(pic, "Chat WhatsApp", f"pic_{i}")
+    with bantuan.container(border=True, key="kartu_bantuan"):
+        st.markdown("**BUTUH BANTUAN?**")
+        st.subheader("Tidak menemukan produk yang sesuai?")
+        st.write(f"Hubungi {INFO['pic'][0]['nama']}")
+        tombol_wa(INFO["pic"][0], "Hubungi PIC Sales", "wa_bantuan")
 
 tulis(f'<div class="kaki">{e(INFO["footer"])}<br>Bukan situs resmi Bank Mandiri.</div>')

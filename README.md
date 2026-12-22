@@ -6,7 +6,7 @@
 3. `python -m streamlit run app.py`
 
 ## Ubah isi
-- Nama PIC, nomor WhatsApp (format 628..., angka saja), cabang, footer: `data/info.json`
+- Nama PIC, nomor WhatsApp (format 628..., angka saja), footer: `data/info.json`
 - Produk, fitur, ketentuan: `data/produk.json` (masih contoh, cek ke ketentuan resmi)
 - Logo dan foto banner: `assets/logo.png` dan `assets/banner.jpg`
 
