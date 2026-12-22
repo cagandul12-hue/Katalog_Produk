@@ -6,8 +6,8 @@
 3. `python -m streamlit run app.py`
 
 ## Ubah isi
-- Nama PIC, nomor WhatsApp (format 628..., angka saja), footer: `data/info.json`
-- Produk, fitur, ketentuan: `data/produk.json` (masih contoh, cek ke ketentuan resmi)
+- Nama PIC, nama cabang, nomor WhatsApp (format 628..., angka saja), footer: `data/info.json`
+- Produk, fitur, ketentuan: `data/produk.json` (diringkas dari bankmandiri.co.id per 22 Des 2026; cek berkala)
 - Logo dan foto banner: `assets/logo.png` dan `assets/banner.jpg`
 
 ## Online
