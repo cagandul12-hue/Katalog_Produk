@@ -1,0 +1,357 @@
+[
+ {
+  "id": "tabungan",
+  "kategori": "Simpanan",
+  "grup": "Simpanan",
+  "nama": "Tabungan",
+  "deskripsi": "Rekening untuk menyimpan dan transaksi harian.",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Menabung & transaksi"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "tabbisnis",
+  "kategori": "Simpanan",
+  "grup": "Simpanan",
+  "nama": "Mandiri Tabungan Bisnis",
+  "deskripsi": "Tabungan untuk memperlancar transaksi usaha.",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Rekening usaha"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "giro",
+  "kategori": "Simpanan",
+  "grup": "Simpanan",
+  "nama": "Mandiri Giro",
+  "deskripsi": "Simpanan dengan penarikan memakai cek atau bilyet giro.",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Rekening usaha"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "deposito",
+  "kategori": "Simpanan",
+  "grup": "Simpanan",
+  "nama": "Deposito",
+  "deskripsi": "Simpanan berjangka dengan bunga sesuai tenor.",
+  "untuk": [
+   "Pribadi",
+   "Usaha"
+  ],
+  "tujuan": [
+   "Investasi"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "ksm",
+  "kategori": "Kredit",
+  "grup": "Kredit Retail",
+  "nama": "KSM",
+  "deskripsi": "Kredit tanpa agunan untuk pegawai berpenghasilan tetap.",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Renovasi rumah",
+   "Pendidikan & kebutuhan lain"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "kpr",
+  "kategori": "Kredit",
+  "grup": "Kredit Retail",
+  "nama": "KPR Mandiri",
+  "deskripsi": "Kredit untuk membeli rumah, apartemen, atau ruko.",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Beli rumah"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "takeover",
+  "kategori": "Kredit",
+  "grup": "Kredit Retail",
+  "nama": "KPR Take Over",
+  "deskripsi": "Pemindahan KPR dari bank lain ke Mandiri.",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Pindah KPR"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "multiguna",
+  "kategori": "Kredit",
+  "grup": "Kredit Retail",
+  "nama": "Kredit Multiguna",
+  "deskripsi": "Kredit konsumtif dengan jaminan properti.",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Renovasi rumah",
+   "Pendidikan & kebutuhan lain"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "kkb",
+  "kategori": "Kredit",
+  "grup": "Kredit Retail",
+  "nama": "Kredit Kendaraan Bermotor",
+  "deskripsi": "Pembiayaan kendaraan baru atau bekas.",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Beli kendaraan"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "kmk",
+  "kategori": "Kredit",
+  "grup": "UMKM & SME",
+  "nama": "Kredit Modal Kerja",
+  "deskripsi": "Modal untuk bahan baku, persediaan, dan piutang.",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Modal kerja"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "ki",
+  "kategori": "Kredit",
+  "grup": "UMKM & SME",
+  "nama": "Kredit Investasi",
+  "deskripsi": "Pembiayaan mesin, tempat usaha, atau proyek.",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Investasi usaha"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "kum",
+  "kategori": "Kredit",
+  "grup": "UMKM & SME",
+  "nama": "Kredit Usaha Mikro",
+  "deskripsi": "Modal kerja atau investasi untuk usaha mikro.",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Modal kerja",
+   "Investasi usaha"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "kur",
+  "kategori": "Kredit",
+  "grup": "UMKM & SME",
+  "nama": "Kredit Usaha Rakyat",
+  "deskripsi": "Kredit program pemerintah untuk usaha produktif.",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Modal kerja",
+   "Investasi usaha"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "debit",
+  "kategori": "Kartu",
+  "grup": "Kartu",
+  "nama": "Mandiri Debit",
+  "deskripsi": "Kartu untuk tarik tunai dan belanja.",
+  "untuk": [
+   "Pribadi",
+   "Usaha"
+  ],
+  "tujuan": [
+   "Menabung & transaksi"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "cc",
+  "kategori": "Kartu",
+  "grup": "Kartu",
+  "nama": "Kartu Kredit Mandiri",
+  "deskripsi": "Kartu untuk belanja dan cicilan.",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Belanja non-tunai"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "emoney",
+  "kategori": "Kartu",
+  "grup": "Kartu",
+  "nama": "Mandiri e-money",
+  "deskripsi": "Kartu prabayar untuk tol dan transportasi.",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Belanja non-tunai"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "reksadana",
+  "kategori": "Investasi & Asuransi",
+  "grup": "Investasi & Asuransi",
+  "nama": "Reksa Dana",
+  "deskripsi": "Investasi yang dikelola manajer investasi. Nilainya bisa naik atau turun.",
+  "untuk": [
+   "Pribadi",
+   "Usaha"
+  ],
+  "tujuan": [
+   "Investasi"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "obligasi",
+  "kategori": "Investasi & Asuransi",
+  "grup": "Investasi & Asuransi",
+  "nama": "Obligasi",
+  "deskripsi": "Surat utang dengan imbal hasil berkala. Memiliki risiko.",
+  "untuk": [
+   "Pribadi",
+   "Usaha"
+  ],
+  "tujuan": [
+   "Investasi"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "asuransi",
+  "kategori": "Investasi & Asuransi",
+  "grup": "Investasi & Asuransi",
+  "nama": "Bancassurance",
+  "deskripsi": "Perlindungan jiwa, kesehatan, atau aset.",
+  "untuk": [
+   "Pribadi",
+   "Usaha"
+  ],
+  "tujuan": [
+   "Perlindungan"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "livin",
+  "kategori": "Digital & Merchant",
+  "grup": "Digital & Merchant",
+  "nama": "Livin' by Mandiri",
+  "deskripsi": "Aplikasi perbankan di ponsel.",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Menabung & transaksi",
+   "Belanja non-tunai"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "kopra",
+  "kategori": "Digital & Merchant",
+  "grup": "Digital & Merchant",
+  "nama": "Kopra by Mandiri",
+  "deskripsi": "Layanan transaksi digital untuk bisnis.",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Rekening usaha"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "merchant",
+  "kategori": "Digital & Merchant",
+  "grup": "Digital & Merchant",
+  "nama": "Livin' Merchant",
+  "deskripsi": "Aplikasi kasir untuk mengelola penjualan.",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Terima pembayaran"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ },
+ {
+  "id": "edc",
+  "kategori": "Digital & Merchant",
+  "grup": "Digital & Merchant",
+  "nama": "EDC Merchant",
+  "deskripsi": "Mesin untuk menerima pembayaran non-tunai.",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Terima pembayaran"
+  ],
+  "fitur": [],
+  "ketentuan": "Cek ketentuan terbaru ke petugas."
+ }
+]

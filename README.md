@@ -1,17 +1,14 @@
-# Katalog Produk (Streamlit)
+# PINTAR Mandiri
 
-## Coba di laptop
-1. Pasang Python dari python.org (centang "Add Python to PATH").
-2. Ekstrak zip, buka folder `katalog-produk`, ketik `cmd` di address bar lalu Enter.
-3. Ketik: `pip install -r requirements.txt`
-4. Ketik: `python -m streamlit run app.py`
+## Jalankan di laptop
+1. Buka folder ini, ketik `cmd` di kolom alamat, Enter.
+2. `pip install -r requirements.txt`
+3. `python -m streamlit run app.py`
 
-## Online-kan
-1. Buat repository di GitHub, upload semua isi folder ini (termasuk folder `.streamlit` dan `data`).
-2. Buka share.streamlit.io, klik Create app, pilih repository, isi main file `app.py`, klik Deploy.
+## Ubah isi
+- Nama PIC, nomor WhatsApp (format 628..., angka saja), cabang, footer: `data/info.json`
+- Produk, fitur, ketentuan: `data/produk.json` (masih contoh, cek ke ketentuan resmi)
+- Logo dan foto banner: `assets/logo.png` dan `assets/banner.jpg`
 
-## Mengubah isi
-- Produk: edit `data/produk.json`. **Isinya masih contoh, cek dulu ke ketentuan resmi.**
-- Nama cabang dan footer: dua baris di bagian atas `app.py`.
-- Logo dan banner (opsional): simpan sebagai `assets/logo.png` dan `assets/banner.jpg`.
-  Pakai logo resmi hanya jika diizinkan kantormu.
+## Online
+Upload semua isi folder ke GitHub, lalu di share.streamlit.io pilih Create app, main file `app.py`.
