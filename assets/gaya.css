@@ -97,9 +97,21 @@
 .avatar {width:58px; height:58px; flex:none; border-radius:14px; background:#163A7A; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.2rem}
 .info {margin-top:12px; font-size:.83rem; color:#3D4861; line-height:2; overflow-wrap:anywhere}
 .stApp .info a {display:block; color:#3D4861; text-decoration:none}
-.st-key-detail_sales [class*="st-key-pic_"] a {background:#E9A23B; border:0; border-radius:14px; padding:13px; color:#1F1600}
-.st-key-detail_sales [class*="st-key-pic_"] a:hover {background:#D98F25}
-.st-key-detail_sales [class*="st-key-pic_"] a p {color:#1F1600; font-weight:700}
+/* Tombol kontak kecil: WhatsApp dan Gmail berdampingan */
+.st-key-detail_sales [class*="st-key-aksi"] {flex-wrap:nowrap}
+.st-key-detail_sales [class*="st-key-aksi"] > * {flex:1 1 0; min-width:0}
+.st-key-detail_sales [class*="st-key-aksi"] a {min-height:36px; padding:6px 8px; border-radius:10px; background:#fff; border:1px solid #CFD7E6; justify-content:center}
+.st-key-detail_sales [class*="st-key-aksi"] a > * {flex:0 0 auto; width:auto}
+.st-key-detail_sales [class*="st-key-aksi"] a p {color:#1B2742; font-size:.82rem; font-weight:700; white-space:nowrap}
+.st-key-detail_sales [class*="st-key-aksi"] a::before {width:16px; height:16px; margin-right:6px}
+.st-key-detail_sales [class*="st-key-pic_"] a:hover {border-color:#25D366; background:#F2FCF5}
+.st-key-detail_sales [class*="st-key-gmail_"] a:hover {border-color:#D93025; background:#FEF4F3}
+[class*="st-key-gmail_"] a::before {content:""; display:inline-block; flex:none; background-size:contain; background-position:center; background-repeat:no-repeat}
+/* Email selalu satu baris */
+.info {container-type:inline-size}
+.stApp .info a {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+/* Nama cabang di samping logo */
+.atas .cabang {margin-left:16px; padding-left:16px; border-left:2px solid #CFD7E6; color:#002B5C; font-weight:800; font-size:1.1rem; line-height:36px; white-space:nowrap}
 /* HP: isi produk dulu, lalu kontak, lalu menu produk lain */
 @media (max-width:640px) {
  [data-testid="stColumn"]:has(.st-key-detail_isi) {order:1}
