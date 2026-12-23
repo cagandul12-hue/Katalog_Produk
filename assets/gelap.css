@@ -1,0 +1,40 @@
+/* Mode gelap: dipakai saat tombol bulan di header ditekan */
+:root {color-scheme:dark}
+.stApp, [data-testid="stHeader"] {background:#0B1220; color:#E6ECF7}
+.stApp :is(h1,h2,h3,h4,label,li), .stApp [data-testid="stMarkdownContainer"] p, .stApp .nama, .stApp .orang, .judul, .judulsales, .sales b, .st-key-remah b, .st-key-hero h1, .kepala h1 {color:#E6ECF7}
+.stApp :is(.des,.jab,.ringkas,.catatan,.judulmenu,.pisah,.kaki), .sales span, .kepala p, .st-key-hero p, .stApp ul.daftar li, .stApp .info, .stApp .info a, [data-testid="stCaptionContainer"] p {color:#A9B6CF!important}
+.st-key-kepala_atas, .st-key-hero, [class*="st-key-kartu"], [class*="st-key-kontak"], .st-key-detail_menu, .st-key-detail_isi, .st-key-detail_sales, .st-key-form_produk {background:#141D30; border-color:#2A3752!important; box-shadow:none}
+.st-key-kepala_atas {background:#fff}  /* logo biru tetap terbaca */
+.st-key-kepala_atas button {background:#0B1220; border-color:#0B1220}
+.st-key-kepala_atas button span {color:#FDB813}
+.st-key-hero::before {opacity:.6}
+.ikon, .lencana, .st-key-detail_isi .lencana {background:#1D2C4C!important; border-color:#33497A!important; color:#8FB7FF!important}
+.st-key-detail_isi .sorot, .alasan {background:#1A2540; border-color:#2A3752; color:#DCE5F5}
+.alasan.cek {background:#3A2E0E; color:#FFD978}
+.st-key-detail_isi .sorot::before, .tingkat {color:#8FB7FF}
+.st-key-detail_isi [role="tablist"], .catatan, .kaki {border-color:#2A3752}
+.stApp [role="tab"] p {color:#A9B6CF}
+.stApp [role="tab"][aria-selected="true"] p {color:#8FB7FF}
+.stApp .stButton button, .stApp .stLinkButton a, .stApp .stDownloadButton button, [data-testid="stButtonGroup"] button, [data-testid="stFileUploader"] button {background:#1A2540; border-color:#33425F; color:#E6ECF7}
+.stApp :is(.stButton button, .stLinkButton a, .stDownloadButton button) :is(p,span), [data-testid="stButtonGroup"] button p {color:#E6ECF7}
+.stApp button[data-testid*="tertiary"], .stApp a[data-testid*="tertiary"] {background:transparent; border-color:transparent}
+.stApp [data-testid="stButtonGroup"] button[aria-checked="true"], .stApp [data-testid="stButtonGroup"] button[kind*="Active"] {background:#2557B8; border-color:#8FB7FF}
+.stApp .st-key-cta button, .stApp [data-testid="stColumn"] .st-key-kembali button, .stApp button[kind="primary"] {background:#2557B8; border-color:#FDB813}
+[class*="st-key-menu"] button p, [class*="st-key-menu"] button span[data-testid="stIconMaterial"] {color:#C9D5EC!important}
+[class*="st-key-menuaktif_"] button, .stApp [class*="st-key-menuaktif_"] button {background:#22345C}
+[class*="st-key-menu"] button {border-color:#2A3752}
+.st-key-remah button p {color:#8FB7FF!important}
+.st-key-detail_sales [class*="st-key-aksi"] a {background:#1A2540; border-color:#33425F}
+.stApp .st-key-pic_melayang a {background:#0E7A43}
+/* Isian */
+.stApp [data-baseweb="input"], .stApp [data-baseweb="base-input"], .stApp [data-baseweb="textarea"], .stApp [data-baseweb="select"] > div, .stApp [data-testid="stNumberInputContainer"], .stApp [data-testid="stTextInputRootElement"], .stApp [data-testid="stTextAreaRootElement"], [data-testid="stFileUploaderDropzone"], .stApp [role="combobox"] {background:#1A2540!important; border-color:#33425F!important; color:#E6ECF7!important}
+.stApp input, .stApp textarea {background:transparent!important; color:#E6ECF7!important; -webkit-text-fill-color:#E6ECF7; caret-color:#E6ECF7}
+.stApp input::placeholder, .stApp textarea::placeholder {color:#7F8DAA!important; -webkit-text-fill-color:#7F8DAA}
+.stApp [data-baseweb="select"] *, .stApp [data-testid="stNumberInputContainer"] button {color:#E6ECF7; fill:#E6ECF7; background-color:transparent}
+.stApp [data-baseweb="tag"] {background:#2557B8}
+[data-baseweb="popover"] > div, [data-baseweb="popover"] ul, [role="listbox"], [role="option"] {background:#1A2540!important; color:#E6ECF7!important}
+.stApp [data-testid="stExpander"] details, .stApp [data-testid="stExpander"] summary {background:#141D30; border-color:#2A3752; color:#E6ECF7}
+.stApp [data-testid="stFileUploaderDropzone"] * {color:#C9D5EC}
+[data-testid="stAlertContainer"] {background:#1A2540}
+[data-testid="stAlertContainer"] p {color:#E6ECF7!important}
+.stApp .st-key-hero .st-key-cta button p {color:#fff!important}

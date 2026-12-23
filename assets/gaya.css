@@ -110,13 +110,6 @@
 /* Email selalu satu baris */
 .info {container-type:inline-size}
 .stApp .info a {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-/* Label cabang: pojok kanan, berbingkai bulat */
-.atas .cabang {margin-left:auto; padding:8px 20px; border:2px solid #FDB813; border-radius:999px; background:#003D79; color:#fff; font-weight:800; font-size:1rem; white-space:nowrap; box-shadow:0 3px 10px #003d7933}
-@media (max-width:640px) {
- .atas {padding:12px 14px}
- .atas img {height:28px}
- .atas .cabang {padding:6px 12px; font-size:.82rem}
-}
 /* Tombol Gmail di beranda */
 [class*="st-key-gmail_"] a {justify-content:center}
 [class*="st-key-gmail_"] a > * {flex:0 0 auto; width:auto}
@@ -155,3 +148,72 @@
 .st-key-detail_sales [class*="st-key-aksi"] a::before {width:13px; height:13px; margin-right:4px}
 [data-testid="stColumn"] .st-key-kembali button {min-height:38px}
 [data-testid="stColumn"] .st-key-kembali button p {font-size:.82rem}
+
+/* ===== Header: logo, tombol tema, label cabang ===== */
+.st-key-kepala_atas {background:#fff; padding:10px 14px 10px 22px; border-radius:14px; border:1px solid #CFD7E6; flex-wrap:nowrap!important; gap:10px}
+.st-key-kepala_atas > * {width:auto!important; flex:0 0 auto!important; min-width:0}
+.st-key-kepala_atas > :first-child {flex:1 1 auto!important}
+.st-key-kepala_atas [data-testid="stMarkdownContainer"] {margin:0}
+.merek img {height:36px; display:block}
+.cabang {display:inline-block; padding:8px 20px; border:2px solid #FDB813; border-radius:999px; background:#003D79; color:#fff; font-weight:800; font-size:1rem; white-space:nowrap; box-shadow:0 3px 10px #003d7933}
+.st-key-tema button {width:42px; height:42px; min-height:42px; padding:0; border-radius:50%}
+.st-key-tema button p {display:none}
+.st-key-pic_melayang {display:none}
+
+/* ===== Mode HP ===== */
+@media (max-width:640px) {
+ .block-container {padding:3.2rem .8rem 2rem}
+ .block-container:has(.st-key-detail_isi) {padding-bottom:6rem}
+ .st-key-kepala_atas {padding:8px 10px 8px 12px; gap:8px}
+ .merek img {height:24px}
+ .cabang {padding:5px 10px; font-size:.72rem}
+ .st-key-tema button {width:36px; height:36px; min-height:36px}
+ .stApp h2 {font-size:1.45rem}
+ .stApp h3 {font-size:1.2rem}
+ .stApp input, .stApp textarea {font-size:16px!important}
+
+ /* Beranda */
+ .st-key-hero {min-height:0; padding:140px 18px 18px}
+ .st-key-hero::before {height:160px}
+ .st-key-hero h1 {font-size:1.45rem; padding-bottom:8px}
+ .st-key-hero p {font-size:.86rem}
+ .st-key-cta, .st-key-cta button {width:100%}
+ .st-key-cta {margin:0}
+ .st-key-r_grup [data-testid="stButtonGroup"] > div, .st-key-r_grup [role="radiogroup"], .st-key-r_grup [role="group"] {flex-wrap:nowrap!important; overflow-x:auto; padding-bottom:6px; scrollbar-width:none}
+ .st-key-r_grup button {flex:0 0 auto; min-height:40px}
+ [class*="st-key-kartu_home_"], [class*="st-key-kartu_cari_"] {position:relative; gap:2px; padding:12px 14px}
+ [class*="st-key-kartu_home_"] .ikon, [class*="st-key-kartu_cari_"] .ikon {position:absolute; top:0; left:0; width:40px; height:40px}
+ [class*="st-key-kartu_home_"] .nama, [class*="st-key-kartu_cari_"] .nama {margin:0 0 0 52px; min-height:22px}
+ [class*="st-key-kartu_home_"] .des, [class*="st-key-kartu_cari_"] .des {margin-left:52px; font-size:.82rem}
+ [class*="st-key-kartu_home_"] .stButton, [class*="st-key-kartu_cari_"] .stButton {margin-left:52px}
+ [class*="st-key-kontak"] {min-height:0}
+
+ /* Detail produk */
+ .st-key-remah {gap:6px}
+ .st-key-remah button p, .st-key-remah b {font-size:.82rem}
+ .st-key-detail_isi {padding:18px 14px}
+ .st-key-detail_isi .kepala {flex-direction:row; flex-wrap:wrap; gap:10px}
+ .st-key-detail_isi .ikon.besar {width:48px; height:48px; border-radius:12px; font-size:26px}
+ .st-key-detail_isi .kepala > div:last-child {flex:1 1 100%}
+ .st-key-detail_isi h1 {font-size:1.35rem}
+ .st-key-detail_isi .sorot {padding:10px 12px; font-size:.82rem; margin-bottom:8px}
+ .st-key-detail_isi [role="tablist"] {flex-wrap:nowrap; gap:0}
+ .st-key-detail_isi [role="tab"] {flex:1 1 0; justify-content:center; padding:10px 2px}
+ .st-key-detail_isi [role="tab"] p {font-size:.8rem; white-space:nowrap}
+ .st-key-detail_sales [class*="st-key-aksi"] a {min-height:40px; height:40px}
+ .st-key-detail_sales [class*="st-key-aksi"] a p {font-size:.82rem}
+ /* menu produk lain: digeser ke samping, tidak memanjang */
+ .st-key-detail_menu {flex-direction:row!important; flex-wrap:nowrap!important; overflow-x:auto; padding:10px; gap:8px}
+ .st-key-detail_menu > * {flex:0 0 auto!important; width:auto!important}
+ .st-key-detail_menu > :first-child {display:none}
+ [class*="st-key-menu"] button {min-height:40px; padding:8px 12px; border:1px solid #DCE2EE; white-space:nowrap}
+ .st-key-pic_melayang {display:block; position:fixed; left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom,0px)); width:auto!important; z-index:999}
+ .st-key-pic_melayang a {min-height:48px; border-radius:14px; background:#0E7A43; border:0; box-shadow:0 6px 20px #0004}
+ .st-key-pic_melayang a p {color:#fff; font-weight:800}
+}
+/* Header sejajar */
+.st-key-kepala_atas [data-testid="stMarkdownContainer"] {display:flex; align-items:center}
+.st-key-kepala_atas [data-testid="stMarkdownContainer"] p {margin:0; display:flex}
+@media (max-width:640px) {
+ [class*="st-key-kartu_home_"] .stButton, [class*="st-key-kartu_cari_"] .stButton {margin-left:42px}
+}
