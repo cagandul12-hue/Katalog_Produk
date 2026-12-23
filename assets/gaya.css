@@ -139,3 +139,19 @@
 .st-key-detail_isi ~ div .st-key-kembali button, [data-testid="stColumn"] .st-key-kembali button {min-height:46px; border-radius:12px; background:#003D79; border:2px solid #003D79; box-shadow:0 3px 10px #003d7933}
 [data-testid="stColumn"] .st-key-kembali button :is(p,span) {color:#fff; font-weight:700}
 [data-testid="stColumn"] .st-key-kembali button:hover {background:#0A50A0}
+
+/* Kotak PIC Sales versi ringkas */
+.st-key-detail_sales {padding:14px 14px 16px; gap:8px}
+.judulsales {font-size:.88rem}
+.judulsales::after {width:36px; height:2px; margin-top:5px}
+.sales {gap:10px; margin-top:4px}
+.sales b {font-size:.82rem}
+.sales span {font-size:.68rem; line-height:1.3}
+.avatar {width:36px; height:36px; border-radius:10px; font-size:.85rem}
+.st-key-detail_sales .info {margin:6px 0 0; font-size:.74rem; line-height:1.7}
+.st-key-detail_sales [class*="st-key-aksi"] {gap:6px}
+.st-key-detail_sales [class*="st-key-aksi"] a {min-height:30px; height:30px; padding:2px 4px; border-radius:8px}
+.st-key-detail_sales [class*="st-key-aksi"] a p {font-size:.72rem}
+.st-key-detail_sales [class*="st-key-aksi"] a::before {width:13px; height:13px; margin-right:4px}
+[data-testid="stColumn"] .st-key-kembali button {min-height:38px}
+[data-testid="stColumn"] .st-key-kembali button p {font-size:.82rem}
