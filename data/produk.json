@@ -178,6 +178,23 @@
    "Siapkan dokumen",
    "Bank menganalisis dan memutuskan",
    "Jika disetujui, setujui Perjanjian Kredit"
+  ],
+  "min_dana": 0,
+  "max_dana": 1,
+  "ikon": "person",
+  "pic": [
+   {
+    "nama": "Yasinta Putri Handayani",
+    "jabatan": "Relationship Manager Personal Loan",
+    "wa": "6288232235936",
+    "email": "yasinta.handayani@bankmandiri.co.id"
+   },
+   {
+    "nama": "Dessi Arisandi",
+    "jabatan": "Personal Loan Sales",
+    "wa": "6285741078123",
+    "email": ""
+   }
   ]
  },
  {
