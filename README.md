@@ -1,23 +1,88 @@
 # PINTAR Mandiri
 
-## Jalankan di laptop
-1. Buka folder ini, ketik `cmd` di kolom alamat, Enter.
-2. `pip install -r requirements.txt`
-3. `python -m streamlit run app.py`
+**Pusat Informasi Produk & Layanan Terpadu** (KCP Klaten), aplikasi web sederhana berbasis Streamlit untuk mencari, membandingkan kebutuhan, dan menanyakan produk Bank Mandiri ke petugas.
 
-## Ubah isi
-- Nama PIC, nama cabang, nomor WhatsApp (format 628..., angka saja), footer: `data/info.json`
-- Produk, fitur, ketentuan: `data/produk.json` (diringkas dari bankmandiri.co.id per 22 Des 2026; cek berkala)
-- Logo dan foto banner: `assets/logo.png` dan `assets/banner.jpg`
+> Bukan situs resmi Bank Mandiri. Isi produk adalah ringkasan; syarat, bunga, dan biaya dapat berubah, jadi konfirmasikan ke petugas.
 
-## Online
-Upload semua isi folder ke GitHub, lalu di share.streamlit.io pilih Create app, main file `app.py`.
+## Fitur
 
-## Kelola produk (pakai PIN)
-- Klik "Kelola produk" di bagian bawah halaman, atau buka alamat aplikasi + `/kelola`.
-- PIN ada di `.streamlit/secrets.toml`; ganti sesuai keinginan.
-- Di Streamlit Cloud: jangan upload secrets.toml ke GitHub. Isi `ADMIN_PIN = "..."` di menu Settings > Secrets.
-- Di Streamlit Cloud, perubahan dari menu admin bisa HILANG saat aplikasi dimulai ulang. Setelah mengedit, unduh `produk.json` dari menu admin lalu upload ke GitHub menggantikan `data/produk.json`.
+- **Beranda:** daftar produk per kategori dan kolom pencarian.
+- **Detail produk:** menu produk sekategori, poin keunggulan, tab Ringkasan / Syarat & biaya / Cara pengajuan, sumber informasi, dan kontak PIC Sales (WhatsApp dan Gmail).
+- **Rekomendasi:** isi profil dan kebutuhan, lalu dapatkan produk yang bisa dipertimbangkan beserta alasannya.
+- **Kelola produk:** tambah, ubah, hapus, cadangkan, dan pulihkan data produk (dilindungi PIN).
+
+## Susunan folder
+
+| File / folder | Isi |
+|---|---|
+| `app.py` | Halaman beranda, detail produk, dan navigasi |
+| `rekomendasi.py` | Form rekomendasi serta aturan kelayakan dan urutannya |
+| `admin.py` | Halaman Kelola produk |
+| `data/produk.json` | Data semua produk |
+| `data/info.json` | Kontak PIC Sales, footer, nama cabang |
+| `assets/` | Logo, banner, favicon, tampilan (`gaya.css`), posisi gulir (`gulir.js`) |
+| `.streamlit/config.toml` | Warna tema |
+| `.streamlit/secrets.toml` | PIN admin (**hanya di laptop, jangan di-upload**) |
+| `requirements.txt` | Pustaka yang dibutuhkan |
+
+## Menjalankan di laptop
+
+1. Pasang [Python](https://www.python.org/downloads/) (saat memasang di Windows, centang "Add Python to PATH").
+2. Buka folder proyek, ketik `cmd` di kolom alamat, lalu Enter.
+3. Pasang pustaka: `pip install -r requirements.txt`
+4. Jalankan: `python -m streamlit run app.py`
+5. Aplikasi terbuka di browser, biasanya `http://localhost:8501`.
+
+## Membuat online (Streamlit Community Cloud)
+
+1. Upload isi folder ke repository GitHub. **Jangan** ikutkan `.streamlit/secrets.toml`. Upload lewat situs GitHub tidak membaca `.gitignore`, jadi periksa sendiri.
+2. Buka [share.streamlit.io](https://share.streamlit.io), masuk dengan akun GitHub.
+3. Pilih **Create app**, pilih repository, isi main file `app.py`, lalu **Deploy**.
+4. Buka **Settings > Secrets**, isi `ADMIN_PIN = "pin-anda"`.
+
+Setelah file di GitHub diganti, aplikasi memperbarui diri. Jika belum berubah, pilih **Reboot app**.
+
+## Mengubah isi
+
+### Kontak, footer, dan cabang (`data/info.json`)
+
+```json
+{
+ "cabang": "KCP Klaten",
+ "footer": "© 2026 Nama Anda",
+ "pic": [
+  {"nama": "Nama PIC", "jabatan": "Jabatan", "wa": "6281234567890", "email": "nama@contoh.co.id"}
+ ]
+}
+```
+
+- `wa` ditulis angka saja, diawali `62`. Jika tidak valid, tombol WhatsApp nonaktif.
+- `cabang` boleh tidak diisi; tampilannya tetap "KCP Klaten".
+
+### Produk
+
+Paling mudah lewat menu **Kelola produk**. PIC khusus per produk juga diatur di sana; jika dikosongkan, dipakai PIC dari `info.json`.
+
+### Gambar
+
+Ganti `assets/logo.png` atau `assets/banner.jpg` dengan nama file yang sama. Logo Gmail diambil dari server Google; untuk memakai gambar sendiri, simpan sebagai `assets/gmail.png`.
+
+## Kelola produk
+
+1. Klik **Kelola produk** di bagian bawah halaman, atau buka alamat aplikasi ditambah `/kelola`.
+2. Masukkan PIN. Setelah 5 kali salah, login dikunci 5 menit.
+3. Tambah atau ubah produk, lalu **Simpan**.
+
+**Penting untuk versi online:** perubahan dari menu ini bisa hilang saat aplikasi dimulai ulang. Setelah mengedit, klik **Unduh produk.json**, lalu upload ke GitHub menggantikan `data/produk.json`.
 
 ## Rekomendasi
-Aturan kelayakan dan urutan ada di `rekomendasi.py`. Produk baru dari menu admin muncul berdasarkan tujuan yang dipilih, tanpa aturan khusus.
+
+Aturan kelayakan dan urutan ada di `rekomendasi.py`. Hasilnya panduan awal, bukan persetujuan produk. Produk baru dari menu admin muncul berdasarkan tujuan yang dipilih, tanpa aturan khusus.
+
+## Tombol email
+
+Tombol **Gmail** membuka jendela tulis email di Gmail dengan alamat tujuan dan subjek terisi. Pengunjung perlu masuk ke akun Google.
+
+## Sumber data
+
+Produk diringkas dari bankmandiri.co.id per 22 Desember 2026. Periksa berkala dan perbarui bila ada perubahan.
