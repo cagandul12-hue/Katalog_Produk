@@ -34,3 +34,14 @@
 
 .jab {margin-bottom:6px}
 [class*="st-key-kartu_hasil"] [data-testid="stHorizontalBlock"] {margin-top:10px}
+
+/* Logo WhatsApp */
+.wa, [class*="st-key-wa_"] :is(a,button)::before, [class*="st-key-pic_"] :is(a,button)::before {content:""; display:inline-block; width:18px; height:18px; flex:none; margin-right:8px; vertical-align:-3px; background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZmlsbD0iIzI1RDM2NiIgZD0iTTE2IDNDOC44IDMgMyA4LjggMyAxNmMwIDIuMy42IDQuNSAxLjcwMCA2LjQwMEwzIDI5bDYuODAwLTEuNzAwQzExLjcwMCAyOC40MDAgMTMuODAwIDI5IDE2IDI5YzcuMjAwIDAgMTMtNS44MDAgMTMtMTNTMjMuMjAwIDMgMTYgM3oiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTIuMjAwIDkuNTAwYy0uMy0uNy0uNi0uNy0uOS0uN2gtLjhjLS4zIDAtLjcuMS0xLjEuNXMtMS40IDEuNC0xLjQgMy4zMDAgMS40IDMuODAwIDEuNiA0LjEwMGMuMi4zIDIuODAwIDQuNDAwIDYuOTAwIDYgMy40MDAgMS4zMDAgNC4xMDAgMS4xMDAgNC44MDAgMSAuNy0uMSAyLjQwMC0xIDIuNzAwLTEuOTAwLjMtLjkuMy0xLjcuMi0xLjkwMC0uMS0uMi0uNC0uMy0uOC0uNWwtMi43MDAtMS4zYy0uNC0uMS0uNi0uMi0uOS4ybC0xLjIwMCAxLjUwMGMtLjIuMy0uNS4zLS45LjEtLjQtLjItMS43MDAtLjYtMy4yMDAtMi0xLjItMS4xMDAtMi0yLjQwMC0yLjIwMC0yLjgwMC0uMi0uNCAwLS42LjItLjhsLjYtLjdjLjItLjIuMy0uNC40LS43LjEtLjMuMS0uNSAwLS43eiIvPjwvc3ZnPg==") center/contain no-repeat}
+/* Titik berputar mengelilingi tombol */
+.cta {position:relative; margin:12px 6px 6px; border:2px solid #FDB813}
+.titik {position:absolute; inset:-6px; border-radius:999px; pointer-events:none}
+.titik::before {content:""; position:absolute; width:11px; height:11px; border-radius:50%; background:#FDB813; box-shadow:0 0 10px 3px #FDB813aa; offset-path:inset(0 round 999px); offset-rotate:0deg; animation:putar 2.6s linear infinite}
+@keyframes putar {to {offset-distance:100%}}
+@media (prefers-reduced-motion:reduce) {.titik {display:none}}
+[class*="st-key-pic_"] :is(a,button) {justify-content:center}
+[class*="st-key-pic_"] :is(a,button) > * {flex:0 0 auto; width:auto}
