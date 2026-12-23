@@ -110,8 +110,18 @@
 /* Email selalu satu baris */
 .info {container-type:inline-size}
 .stApp .info a {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-/* Nama cabang di samping logo */
-.atas .cabang {margin-left:16px; padding-left:16px; border-left:2px solid #CFD7E6; color:#002B5C; font-weight:800; font-size:1.1rem; line-height:36px; white-space:nowrap}
+/* Label cabang: pojok kanan, berbingkai bulat */
+.atas .cabang {margin-left:auto; padding:8px 20px; border:2px solid #FDB813; border-radius:999px; background:#003D79; color:#fff; font-weight:800; font-size:1rem; white-space:nowrap; box-shadow:0 3px 10px #003d7933}
+@media (max-width:640px) {
+ .atas {padding:12px 14px}
+ .atas img {height:28px}
+ .atas .cabang {padding:6px 12px; font-size:.82rem}
+}
+/* Tombol Gmail di beranda */
+[class*="st-key-gmail_"] a {justify-content:center}
+[class*="st-key-gmail_"] a > * {flex:0 0 auto; width:auto}
+[class*="st-key-gmail_"] a::before {width:18px; height:18px; margin-right:8px}
+[class*="st-key-gmail_"] a:hover {border-color:#D93025; background:#FEF4F3}
 /* HP: isi produk dulu, lalu kontak, lalu menu produk lain */
 @media (max-width:640px) {
  [data-testid="stColumn"]:has(.st-key-detail_isi) {order:1}
