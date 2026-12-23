@@ -4,12 +4,11 @@
 .block-container {max-width:1120px; padding-top:3.5rem}
 .atas {display:flex; align-items:center; background:#fff; padding:12px 22px; border-radius:14px; border:1px solid #CFD7E6; margin-bottom:8px}
 .atas img {height:36px}
-.hero {position:relative; overflow:hidden; min-height:340px; display:flex; align-items:center; padding:36px 40px; border-radius:18px; background:#fff; border:1px solid #CFD7E6}
-.hero .foto {position:absolute; inset:0 0 0 46%; background-size:cover; background-position:center; -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%); mask-image:linear-gradient(90deg,transparent,#000 18%)}
-.hero .isi {position:relative; max-width:470px}
-.hero h1 {color:#002B5C; font-size:clamp(1.8rem,3.6vw,2.5rem); line-height:1.18; padding:0 0 14px; font-weight:800; letter-spacing:-.02em}
-.hero p {color:#44516B}
-.cta {display:inline-block; margin-top:8px; background:#003D84; color:#fff!important; font-weight:700; padding:12px 22px; border-radius:999px; text-decoration:none!important}
+.st-key-hero {position:relative; overflow:hidden; min-height:340px; justify-content:center; padding:36px 40px; border-radius:18px; background:#fff; border:1px solid #CFD7E6}
+.st-key-hero::before {content:""; position:absolute; inset:0 0 0 46%; background-size:cover; background-position:center; -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%); mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.st-key-hero > * {position:relative; max-width:470px}
+.st-key-hero h1 {color:#002B5C; font-size:clamp(1.8rem,3.6vw,2.5rem); line-height:1.18; padding:0 0 14px; font-weight:800; letter-spacing:-.02em}
+.st-key-hero p {color:#44516B}
 [class*="st-key-kartu"], [class*="st-key-kontak"] {background:#fff; border:1px solid #CFD7E6!important; border-radius:16px; box-shadow:0 2px 6px #0b1f4514}
 [class*="st-key-kartu_"]:not([class*="kartu_grup"]):not([class*="kartu_form"]):not([class*="kartu_hasil"]) {min-height:212px; transition:border-color .15s, box-shadow .15s}
 [class*="st-key-kartu_"]:not([class*="kartu_grup"]):not([class*="kartu_form"]):hover {border-color:#003D84!important; box-shadow:0 8px 20px #0b1f4524}
@@ -30,7 +29,7 @@
 .tingkat {font-size:.75rem; font-weight:800; color:#0B6B4B; text-transform:uppercase; letter-spacing:.05em; margin-top:10px}
 .kaki {text-align:center; color:#5A6680; font-size:.83rem; border-top:1px solid #CFD7E6; margin-top:32px; padding:18px}
 [data-testid="stElementContainer"]:has(> [data-testid="stHtml"] script) {display:none}
-@media (max-width:760px) {.hero {padding:200px 22px 26px} .hero .foto {inset:0 0 auto 0; height:210px; -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent)} [class*="st-key-kartu_"] {min-height:0!important}}
+@media (max-width:760px) {.st-key-hero {padding:200px 22px 26px} .st-key-hero::before {inset:0 0 auto 0; height:210px; -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent)} [class*="st-key-kartu_"] {min-height:0!important}}
 
 .jab {margin-bottom:6px}
 [class*="st-key-kartu_hasil"] [data-testid="stHorizontalBlock"] {margin-top:10px}
@@ -38,10 +37,13 @@
 /* Logo WhatsApp */
 .wa, [class*="st-key-wa_"] :is(a,button)::before, [class*="st-key-pic_"] :is(a,button)::before {content:""; display:inline-block; width:18px; height:18px; flex:none; margin-right:8px; vertical-align:-3px; background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZmlsbD0iIzI1RDM2NiIgZD0iTTE2IDNDOC44IDMgMyA4LjggMyAxNmMwIDIuMy42IDQuNSAxLjcwMCA2LjQwMEwzIDI5bDYuODAwLTEuNzAwQzExLjcwMCAyOC40MDAgMTMuODAwIDI5IDE2IDI5YzcuMjAwIDAgMTMtNS44MDAgMTMtMTNTMjMuMjAwIDMgMTYgM3oiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTIuMjAwIDkuNTAwYy0uMy0uNy0uNi0uNy0uOS0uN2gtLjhjLS4zIDAtLjcuMS0xLjEuNXMtMS40IDEuNC0xLjQgMy4zMDAgMS40IDMuODAwIDEuNiA0LjEwMGMuMi4zIDIuODAwIDQuNDAwIDYuOTAwIDYgMy40MDAgMS4zMDAgNC4xMDAgMS4xMDAgNC44MDAgMSAuNy0uMSAyLjQwMC0xIDIuNzAwLTEuOTAwLjMtLjkuMy0xLjcuMi0xLjkwMC0uMS0uMi0uNC0uMy0uOC0uNWwtMi43MDAtMS4zYy0uNC0uMS0uNi0uMi0uOS4ybC0xLjIwMCAxLjUwMGMtLjIuMy0uNS4zLS45LjEtLjQtLjItMS43MDAtLjYtMy4yMDAtMi0xLjItMS4xMDAtMi0yLjQwMC0yLjIwMC0yLjgwMC0uMi0uNCAwLS42LjItLjhsLjYtLjdjLjItLjIuMy0uNC40LS43LjEtLjMuMS0uNSAwLS43eiIvPjwvc3ZnPg==") center/contain no-repeat}
 /* Titik berputar mengelilingi tombol */
-.cta {position:relative; margin:12px 6px 6px; border:2px solid #FDB813}
-.titik {position:absolute; inset:-6px; border-radius:999px; pointer-events:none}
-.titik::before {content:""; position:absolute; width:11px; height:11px; border-radius:50%; background:#FDB813; box-shadow:0 0 10px 3px #FDB813aa; offset-path:inset(0 round 999px); offset-rotate:0deg; animation:putar 2.6s linear infinite}
+.st-key-cta {margin:6px}
+.st-key-cta button {position:relative; overflow:visible; background:#003D84; border:2px solid #FDB813; padding:12px 22px}
+.st-key-cta button p {color:#fff; font-weight:700}
+.st-key-cta button::before {content:""; position:absolute; top:0; left:0; width:11px; height:11px; border-radius:50%; background:#FDB813; box-shadow:0 0 10px 3px #FDB813aa; offset-path:inset(-5px round 999px); offset-rotate:0deg; animation:putar 2.6s linear infinite; pointer-events:none}
 @keyframes putar {to {offset-distance:100%}}
-@media (prefers-reduced-motion:reduce) {.titik {display:none}}
+@media (prefers-reduced-motion:reduce) {.st-key-cta button::before {display:none}}
 [class*="st-key-pic_"] :is(a,button) {justify-content:center}
 [class*="st-key-pic_"] :is(a,button) > * {flex:0 0 auto; width:auto}
+.st-key-ke_admin {align-self:center}
+[data-testid="stPills"] button p, [data-testid="stButtonGroup"] button p {font-weight:700}
