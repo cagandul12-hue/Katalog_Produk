@@ -98,34 +98,85 @@ def beranda():
             kartu_pic(pic, f"home{i}")
 
 
+def ke_grup(grup):
+    st.session_state.r_grup = st.session_state.grup_akhir = grup
+    st.session_state.r_cari = ""
+    pindah("home")
+
+
+def poin(judul, isi):
+    if isi:
+        baris = "".join(f"<li>{e(x)}</li>" for x in isi).replace("$", "&#36;")
+        tulis(f'<div class="judul">{judul}</div><ul class="daftar">{baris}</ul>')
+
+
+def kontak_samping(p):
+    for i, pic in enumerate(pic_produk(p)):
+        surel, wa = pic.get("email", ""), pic.get("wa", "")
+        inisial = e(pic["nama"].strip()[:1].upper())
+        info = f'<div>&#9742; {e(wa)}</div>' if wa.isdigit() else ""
+        if surel:
+            info += f'<a href="mailto:{e(surel)}">&#9993; {e(surel)}</a>'
+        tulis(f'<div class="sales"><div class="avatar">{inisial}</div><div><b>{e(pic["nama"])}</b>'
+              f'<span>{e(pic["jabatan"])}</span></div></div><div class="info">{info}</div>')
+        tombol_wa(pic, "Hubungi sekarang", f"pic_samping{i}", f"Halo, saya ingin tanya tentang {p['nama']}.", lebar="stretch")
+
+
 def produk():
     detail = next((p for p in PRODUK if p["id"] == st.query_params.get("id")), None)
     asal = st.session_state.get("asal", "home")
-    if st.button("← Kembali ke rekomendasi" if asal == "rekomendasi" else "← Kembali", key="kembali"):
-        pindah(asal)
     if not detail:
         st.warning("Produk tidak ditemukan.")
+        if st.button("Kembali ke beranda", key="kembali"):
+            pindah("home")
         return
-    with st.container(border=True, key="kartu_grup_detail"):
-        sorot = "".join(f'<span class="sorot">✓ {e(x)}</span>' for x in detail.get("fitur", [])[:3])
+
+    with st.container(key="remah", horizontal=True, vertical_alignment="center", gap="small"):
+        if st.button("Beranda", key="remah_home", type="tertiary"):
+            pindah("home")
+        tulis('<span class="pisah">›</span>')
+        if st.button(detail["grup"], key="remah_grup", type="tertiary"):
+            ke_grup(detail["grup"])
+        tulis(f'<span class="pisah">›</span> <b>{e(detail["nama"])}</b>')
+
+    menu, isi, samping = st.columns([2.3, 5.4, 2.8], gap="medium")
+
+    with menu.container(key="detail_menu"):
+        tulis(f'<div class="judulmenu">{e(detail["grup"])}</div>')
+        for p in (x for x in PRODUK if x["grup"] == detail["grup"]):
+            awalan = "menuaktif" if p["id"] == detail["id"] else "menu"
+            if st.button(p["nama"], key=f"{awalan}_{p['id']}", icon=f":material/{ikon(p)}:", type="tertiary", width="stretch"):
+                lihat(p["id"], asal)
+
+    with isi.container(key="detail_isi"):
         tulis(f'<div class="kepala"><div class="ikon besar">{ikon(detail)}</div><div>'
-              f'<h1>{e(detail["nama"])} <span class="lencana">{e(detail["grup"])}</span></h1>'
-              f'<p>{e(detail["deskripsi"])}</p><div>{sorot}</div></div></div>')
-    bagi = [("Fitur utama", "fitur"), ("Syarat & dokumen", "syarat"), ("Biaya & bunga", "biaya"), ("Cara pengajuan", "cara")]
-    bagi = [(j, k, detail.get(k)) for j, k in bagi if detail.get(k)]
-    for i in range(0, len(bagi), 2):
-        for kolom, (judul, kunci, isi) in zip(st.columns(2), bagi[i:i + 2]):
-            with kolom.container(border=True, key=f"kartu_grup_{kunci}"):
-                st.subheader(judul)
-                st.markdown("\n".join(f"- {x}" for x in isi).replace("$", "\\$"))
-    st.info(detail["ketentuan"])
-    if detail.get("sumber"):
-        st.link_button("Sumber informasi", detail["sumber"], icon=":material/open_in_new:")
-    st.subheader("Hubungi PIC Sales")
-    daftar = pic_produk(detail)
-    for i, (kolom, pic) in enumerate(zip(st.columns(2), daftar)):
-        with kolom:
-            kartu_pic(pic, f"detail{i}", f"Halo, saya ingin tanya tentang {detail['nama']}.")
+              f'<span class="lencana">{e(detail["grup"])}</span><h1>{e(detail["nama"])}</h1>'
+              f'<p>{e(detail["deskripsi"])}</p></div></div>')
+        tulis("".join(f'<div class="sorot">{e(x)}</div>' for x in detail.get("fitur", [])).replace("$", "&#36;"))
+        ringkas, syarat, cara = st.tabs(["Ringkasan", "Syarat & biaya", "Cara pengajuan"])
+        with ringkas:
+            tulis(f'<p class="ringkas">{e(detail["deskripsi"])}</p>')
+            poin("Cocok untuk kebutuhan", detail.get("tujuan"))
+            poin("Untuk nasabah", detail.get("untuk"))
+        with syarat:
+            poin("Syarat dan dokumen", detail.get("syarat"))
+            poin("Biaya dan bunga", detail.get("biaya"))
+            if not (detail.get("syarat") or detail.get("biaya")):
+                st.caption("Belum ada rincian. Tanyakan ke PIC Sales.")
+        with cara:
+            poin("Langkah pengajuan", detail.get("cara"))
+            if not detail.get("cara"):
+                st.caption("Belum ada rincian. Tanyakan ke PIC Sales.")
+        tulis(f'<div class="catatan">{e(detail["ketentuan"])}</div>')
+        if detail.get("sumber"):
+            st.link_button("Sumber informasi", detail["sumber"], icon=":material/open_in_new:", type="tertiary")
+
+    with samping:
+        with st.container(key="detail_sales"):
+            tulis('<div class="judulsales">Hubungi PIC Sales</div>')
+            kontak_samping(detail)
+        if st.button("‹ Kembali ke rekomendasi" if asal == "rekomendasi" else "‹ Kembali ke beranda", key="kembali", type="tertiary"):
+            pindah(asal)
 
 
 def rekom():
