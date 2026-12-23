@@ -641,8 +641,11 @@
    "Ponsel Android 10 ke atas, email dan nomor aktif",
    "Badan usaha juga perlu EDC Mandiri"
   ],
-  "sumber": "https://bankmandiri.co.id/en/livin-merchant",
-  "biaya": [],
+  "sumber": "https://bankmandiri.co.id/documents/20143/576636849/RIPLAY_LVM_Individu_031126.pdf/cb42401f-2f11-d5ac-47b4-b2c1654e37e5?t=1793679293121",
+  "biaya": [
+   "QRIS mikro 0,3% (di atas Rp500 ribu); usaha lain 0,7% (di atas Rp100 ribu)",
+   "Kartu debit Mandiri 0,15%, debit bank lain 1%, kartu kredit 1,8%"
+  ],
   "cara": []
  },
  {
@@ -673,5 +676,415 @@
   "sumber": "https://bankmandiri.co.id/edc",
   "biaya": [],
   "cara": []
+ },
+ {
+  "id": "qris",
+  "nama": "QRIS Mandiri",
+  "kategori": "Digital & Merchant",
+  "grup": "Digital & Merchant",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Terima pembayaran"
+  ],
+  "deskripsi": "Satu kode QR untuk menerima pembayaran dari semua aplikasi QRIS.",
+  "fitur": [
+   "QRIS Statis (stiker), settlement H+1",
+   "QRIS Dinamis lewat API atau EDC (EDC khusus badan usaha)",
+   "Livin' Usaha: settlement di hari yang sama",
+   "Limit Rp10 juta per transaksi"
+  ],
+  "syarat": [],
+  "biaya": [
+   "Usaha mikro: 0% s.d. Rp500 ribu; di atasnya 0,3%",
+   "Usaha kecil/menengah/besar: 0% s.d. Rp100 ribu; di atasnya 0,7%",
+   "Pendidikan 0,6% dan SPBU 0,4% (di atas Rp100 ribu)"
+  ],
+  "cara": [
+   "Hubungi cabang, Mandiri Call 14000, atau daftar lewat Livin' Merchant"
+  ],
+  "ikon": "qr_code_2",
+  "sumber": "https://www.bankmandiri.co.id/qris",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "api",
+  "nama": "Mandiri API",
+  "kategori": "Digital & Merchant",
+  "grup": "Digital & Merchant",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Integrasi sistem",
+   "Terima pembayaran"
+  ],
+  "deskripsi": "Hubungkan sistem perusahaan langsung dengan layanan Bank Mandiri.",
+  "fitur": [
+   "Informasi saldo dan mutasi, pembukaan rekening",
+   "Transfer termasuk BI-Fast, RTGS, SKN",
+   "Collection: auto debit, virtual account, QRIS",
+   "Pembayaran tagihan, pajak, top up e-money, direct debit"
+  ],
+  "syarat": [
+   "Badan usaha dengan giro Mandiri aktif (SME hingga korporasi)",
+   "Izin usaha minimal 1 tahun",
+   "Memakai ERP atau platform digital sejenis",
+   "Tidak masuk Daftar Hitam Nasional"
+  ],
+  "biaya": [
+   "Sesuai fitur transaksi, paket Starter/Business/Pro"
+  ],
+  "cara": [
+   "Daftar di developer.bankmandiri.co.id",
+   "Tanda tangan perjanjian kerja sama dan kirim dokumen",
+   "Bangun dan uji sistem sesuai standar SNAP"
+  ],
+  "ikon": "api",
+  "sumber": "https://www.bankmandiri.co.id/en/mandiri-api",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "prioritas",
+  "nama": "Mandiri Prioritas",
+  "kategori": "Wealth Management",
+  "grup": "Wealth Management",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Layanan eksklusif",
+   "Investasi"
+  ],
+  "deskripsi": "Layanan perbankan prioritas untuk dana kelolaan mulai sekitar Rp1 miliar.",
+  "fitur": [
+   "Keistimewaan keamanan, kemudahan, dan gaya hidup",
+   "Kartu Mandiri Debit Prioritas",
+   "Kartu Kredit World"
+  ],
+  "syarat": [
+   "Total dana kelolaan (FUM) minimal sekitar Rp1 miliar (tabungan, deposito, giro, investasi)",
+   "Rekening tabungan atau giro Rupiah",
+   "Formulir Mitra Utama"
+  ],
+  "biaya": [
+   "Rata-rata saldo di bawah sekitar Rp950 juta lebih dari 3 bulan: penalti Rp250.000/bulan (maks. 3 bulan), lalu kembali ke Reguler"
+  ],
+  "cara": [],
+  "ikon": "diamond",
+  "sumber": "https://bankmandiri.co.id/wealth-management/prioritas",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "private",
+  "nama": "Mandiri Private",
+  "kategori": "Wealth Management",
+  "grup": "Wealth Management",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Layanan eksklusif"
+  ],
+  "deskripsi": "Layanan wealth management untuk nasabah dengan dana kelolaan sangat besar.",
+  "fitur": [
+   "Layanan di atas segmen Prioritas"
+  ],
+  "syarat": [
+   "Konfirmasi batas dana kelolaan ke petugas"
+  ],
+  "biaya": [],
+  "cara": [],
+  "ikon": "workspace_premium",
+  "sumber": "https://www.bankmandiri.co.id/wealth-management/private",
+  "ketentuan": "Detail belum terbaca dari halaman resmi. Lengkapi lewat menu admin."
+ },
+ {
+  "id": "epe",
+  "nama": "EPE Prioritas",
+  "kategori": "Wealth Management",
+  "grup": "Wealth Management",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Layanan eksklusif"
+  ],
+  "deskripsi": "Program untuk nasabah Mandiri Prioritas. Detail menyusul.",
+  "fitur": [],
+  "syarat": [],
+  "biaya": [],
+  "cara": [],
+  "ikon": "stars",
+  "sumber": "https://www.bankmandiri.co.id/en/epe-prioritas",
+  "ketentuan": "Halaman resmi EPE Prioritas belum bisa dibaca. Lengkapi lewat menu admin sebelum ditawarkan ke nasabah."
+ },
+ {
+  "id": "tabnow",
+  "nama": "Mandiri Tabungan NOW",
+  "kategori": "Simpanan",
+  "grup": "Simpanan",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Menabung & transaksi"
+  ],
+  "deskripsi": "Tabungan digital tanpa buku, dibuka lewat Livin'.",
+  "fitur": [
+   "Setoran awal Rp100.000; saldo minimal Rp25.000",
+   "Buka lewat Livin' atau online",
+   "Livin'poin"
+  ],
+  "syarat": [
+   "e-KTP; NPWP bila wajib",
+   "WNA: paspor dan KITAS/KITAP"
+  ],
+  "biaya": [
+   "Admin Rp6.000",
+   "Saldo di bawah minimum Rp5.000",
+   "Tutup rekening Rp10.000"
+  ],
+  "cara": [
+   "Buka di Livin' by Mandiri"
+  ],
+  "ikon": "phone_iphone",
+  "sumber": "https://bankmandiri.co.id/documents/20143/625741277/RIPLAY+Umum+-+Mandiri+Tabungan+NOW.pdf/4d3a5282-d7bc-9af5-645a-f5c02d251d23?t=1794591504194",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "tabunganku",
+  "nama": "TabunganKu",
+  "kategori": "Simpanan",
+  "grup": "Simpanan",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Menabung & transaksi"
+  ],
+  "deskripsi": "Tabungan ringan tanpa biaya admin bulanan.",
+  "fitur": [
+   "Setoran awal Rp20.000; berikutnya min. Rp10.000",
+   "Tanpa admin bulanan",
+   "Buku tabungan dan kartu ATM"
+  ],
+  "syarat": [
+   "WNI, e-KTP, satu rekening per orang"
+  ],
+  "biaya": [
+   "Tarik tunai di cabang pembuka, min. Rp100.000; ada ketentuan biaya",
+   "Dormant Rp2.000/bulan"
+  ],
+  "cara": [],
+  "ikon": "savings",
+  "sumber": "https://www.bankmandiri.co.id/web/guest/tabunganku",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "tabrencana",
+  "nama": "Tabungan Rencana",
+  "kategori": "Simpanan",
+  "grup": "Simpanan",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Dana pendidikan & masa depan",
+   "Investasi"
+  ],
+  "deskripsi": "Menabung rutin otomatis untuk tujuan tertentu, dengan asuransi gratis.",
+  "fitur": [
+   "Setoran mulai Rp100.000 atau USD10 per bulan",
+   "Tenor 1 sampai 20 tahun",
+   "Autodebet, bebas admin",
+   "Asuransi gratis dari AXA Mandiri"
+  ],
+  "syarat": [
+   "Usia min. 18 tahun; maks. 70 saat jatuh tempo",
+   "Punya Tabungan atau Giro Mandiri",
+   "3 kali gagal setor: rekening ditutup"
+  ],
+  "biaya": [],
+  "cara": [],
+  "ikon": "event_repeat",
+  "sumber": "https://www.bankmandiri.co.id/web/guest/tabungan-rencana",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "tabvalas",
+  "nama": "Tabungan Valas",
+  "kategori": "Simpanan",
+  "grup": "Simpanan",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Valas & kirim uang"
+  ],
+  "deskripsi": "Tabungan dalam 8 mata uang asing.",
+  "fitur": [
+   "USD, SGD, JPY, EUR, CHF, GBP, AUD, HKD",
+   "Setoran awal mis. USD100 atau SGD200",
+   "Pantau saldo di Livin'"
+  ],
+  "syarat": [
+   "Perorangan; e-KTP/NPWP atau paspor dan KITAS"
+  ],
+  "biaya": [
+   "Admin bulanan dan biaya saldo di bawah minimum sesuai tarif"
+  ],
+  "cara": [],
+  "ikon": "currency_exchange",
+  "sumber": "https://www.bankmandiri.co.id/en/tabungan-valas",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "remitansi",
+  "nama": "Kirim Uang ke Luar Negeri",
+  "kategori": "Transaksi & Layanan",
+  "grup": "Transaksi & Layanan",
+  "untuk": [
+   "Pribadi",
+   "Usaha"
+  ],
+  "tujuan": [
+   "Valas & kirim uang"
+  ],
+  "deskripsi": "Transfer valas lewat cabang, Livin', atau Kopra.",
+  "fitur": [
+   "SWIFT di cabang",
+   "Non-SWIFT 24 jam lewat Livin'",
+   "Kopra untuk nasabah ritel dan korporasi"
+  ],
+  "syarat": [
+   "Nama penerima, kode SWIFT, nomor rekening",
+   "Dokumen underlying untuk setara USD100.000 ke atas"
+  ],
+  "biaya": [
+   "BEN: Rp35.000 + provisi 1/8% (USD5–150) bila mata uang sama",
+   "OUR: USD25 (USD) atau USD30 (valas lain)"
+  ],
+  "cara": [],
+  "ikon": "public",
+  "sumber": "https://www.bankmandiri.co.id/en/outgoing-remittance1",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "payroll",
+  "nama": "Payroll Perusahaan",
+  "kategori": "Layanan Bisnis",
+  "grup": "Layanan Bisnis",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Gaji karyawan"
+  ],
+  "deskripsi": "Pembayaran gaji karyawan secara massal.",
+  "fitur": [
+   "Lewat Mandiri Cash Management atau Payroll Package",
+   "Penerima bisa rekening Mandiri (CM: juga bank lain)",
+   "Karyawan mendapat akses layanan Mandiri"
+  ],
+  "syarat": [],
+  "biaya": [
+   "Mulai Rp2.500 (Cash Management) atau Rp5.000 (Payroll Package)"
+  ],
+  "cara": [
+   "Perusahaan mendaftar di cabang terdekat"
+  ],
+  "ikon": "groups",
+  "sumber": "https://www.bankmandiri.co.id/en/payroll-perusahaan",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "bankgaransi",
+  "nama": "Bank Garansi",
+  "kategori": "Layanan Bisnis",
+  "grup": "Layanan Bisnis",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Jaminan proyek & tender"
+  ],
+  "deskripsi": "Jaminan bank untuk tender, uang muka, pelaksanaan, dan pemeliharaan.",
+  "fitur": [
+   "Bank Garansi dan Standby LC",
+   "Pengajuan online lewat Kopra",
+   "Bisa terbit di hari yang sama"
+  ],
+  "syarat": [
+   "Punya rekening Mandiri",
+   "Cover: dana, fasilitas BG, atau kontra garansi"
+  ],
+  "biaya": [
+   "Penawaran & Pemeliharaan 0,35% per kuartal",
+   "Pelaksanaan, Uang Muka, lainnya 0,50% per kuartal"
+  ],
+  "cara": [],
+  "ikon": "verified",
+  "sumber": "https://www.bankmandiri.co.id/bank-garansi",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "trade",
+  "nama": "Kopra Trade (LC/SKBDN)",
+  "kategori": "Layanan Bisnis",
+  "grup": "Layanan Bisnis",
+  "untuk": [
+   "Usaha"
+  ],
+  "tujuan": [
+   "Ekspor & impor"
+  ],
+  "deskripsi": "Transaksi ekspor, impor, dan trade finance secara online.",
+  "fitur": [
+   "Import LC/SKBDN, Standby LC, Trust Receipt",
+   "Ekspor: packing loan, collection, reverse factoring",
+   "Akses 24/7 di koprabymandiri.com"
+  ],
+  "syarat": [
+   "Rekening bisnis Mandiri",
+   "Impor: cover, SIUP, NIB, izin impor"
+  ],
+  "biaya": [
+   "Provisi persentase dengan minimum, plus komisi"
+  ],
+  "cara": [],
+  "ikon": "local_shipping",
+  "sumber": "https://www.bankmandiri.co.id/kopra-trade",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+ },
+ {
+  "id": "flpp",
+  "nama": "KPR Subsidi FLPP",
+  "kategori": "Kredit",
+  "grup": "Kredit Retail",
+  "untuk": [
+   "Pribadi"
+  ],
+  "tujuan": [
+   "Beli rumah"
+  ],
+  "deskripsi": "KPR bersubsidi dengan bunga 5% tetap.",
+  "fitur": [
+   "Bunga 5% tetap",
+   "Tenor hingga 40 tahun",
+   "Uang muka mulai 1%",
+   "Berlaku untuk aplikasi s.d. 31 Desember 2026"
+  ],
+  "syarat": [
+   "Batas penghasilan sesuai zona (mis. Jawa non-Jabodetabek: lajang Rp8,5 juta, menikah Rp10 juta)",
+   "Usia min. 21; maks. 55 saat lunas"
+  ],
+  "biaya": [],
+  "cara": [],
+  "ikon": "cottage",
+  "sumber": "https://www.bankmandiri.co.id/kredit-pemilikan-rumah-bersubsidi",
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "max_dana": 0
  }
 ]
