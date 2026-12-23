@@ -102,12 +102,10 @@ def beranda():
         st.session_state.grup_akhir = pilih
         grid([p for p in PRODUK if p["grup"] == pilih], "home")
     st.subheader("Butuh bantuan?")
-    tiga = st.columns(3)
-    with tiga[0].container(border=True, key="kontak_kk"):
-        tulis('<div class="orang">Kartu Kredit Mandiri</div><div class="jab">Jelajahi pilihan kartu</div>')
-        st.link_button("Kunjungi situs", "https://mandirikartukredit.com", width="stretch")
-    for i, (k, pic) in enumerate(zip(tiga[1:], INFO["pic"])):
-        with k:
+    for i, pic in enumerate(INFO["pic"]):
+        if i % 2 == 0:
+            dua = st.columns(2)
+        with dua[i % 2]:
             kartu_pic(pic, f"home{i}")
 
 
@@ -188,6 +186,11 @@ def produk():
         if detail.get("sumber"):
             st.link_button("Sumber informasi", detail["sumber"], icon=":material/open_in_new:", type="tertiary")
 
+    # Tombol WhatsApp yang selalu terlihat di bawah layar HP.
+    utama = pic_produk(detail)[0]
+    if utama.get("wa", "").isdigit():
+        tombol_wa(utama, "Tanya via WhatsApp", "pic_melayang", f"Halo, saya ingin tanya tentang {detail['nama']}.", lebar="stretch")
+
     with samping:
         with st.container(key="detail_sales"):
             tulis('<div class="judulsales">Hubungi PIC Sales</div>')
@@ -220,7 +223,15 @@ st.markdown("<style>" + (ROOT / "assets" / "gaya.css").read_text()
             + f'.st-key-hero::before {{background-image:url(data:image/jpeg;base64,{banner})}}</style>', unsafe_allow_html=True)
 logo = gambar("logo.png")
 merek = f'<img src="data:image/png;base64,{logo}" alt="Bank Mandiri">' if logo else "<b>PINTAR Mandiri</b>"
-tulis(f'<div class="atas">{merek}<span class="cabang">{e(INFO.get("cabang", "Mandiri KCP Klaten"))}</span></div>')
+gelap = st.session_state.setdefault("gelap", False)
+if gelap:
+    tulis("<style>" + (ROOT / "assets" / "gelap.css").read_text() + "</style>")
+with st.container(key="kepala_atas", horizontal=True, vertical_alignment="center"):
+    tulis(f'<div class="merek">{merek}</div>')
+    st.button(" ", key="tema", icon=":material/light_mode:" if gelap else ":material/dark_mode:",
+              help="Mode terang" if gelap else "Mode gelap",
+              on_click=lambda: st.session_state.update(gelap=not st.session_state.gelap))
+    tulis(f'<span class="cabang">{e(INFO.get("cabang", "Mandiri KCP Klaten"))}</span>')
 
 # Logo Gmail: pakai assets/gmail.png bila ada, kalau tidak pakai ikon resmi dari server Google.
 berkas_gmail = gambar("gmail.png")

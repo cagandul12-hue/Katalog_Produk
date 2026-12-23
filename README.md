@@ -9,6 +9,8 @@
 - **Beranda:** daftar produk per kategori dan kolom pencarian.
 - **Detail produk:** menu produk sekategori, poin keunggulan, tab Ringkasan / Syarat & biaya / Cara pengajuan, sumber informasi, dan kontak PIC Sales (WhatsApp dan Gmail).
 - **Rekomendasi:** isi profil dan kebutuhan, lalu dapatkan produk yang bisa dipertimbangkan beserta alasannya.
+- **Mode gelap:** tombol bulan di header.
+- **Nyaman di HP:** tombol WhatsApp menempel di bawah layar pada detail produk.
 - **Kelola produk:** tambah, ubah, hapus, cadangkan, dan pulihkan data produk (dilindungi PIN).
 
 ## Susunan folder
@@ -20,7 +22,7 @@
 | `admin.py` | Halaman Kelola produk |
 | `data/produk.json` | Data semua produk |
 | `data/info.json` | Kontak PIC Sales, footer, nama cabang |
-| `assets/` | Logo, banner, favicon, tampilan (`gaya.css`), posisi gulir (`gulir.js`) |
+| `assets/` | Logo, banner, favicon, tampilan (`gaya.css`, `gelap.css`), posisi gulir (`gulir.js`) |
 | `.streamlit/config.toml` | Warna tema |
 | `.streamlit/secrets.toml` | PIN admin (**hanya di laptop, jangan di-upload**) |
 | `requirements.txt` | Pustaka yang dibutuhkan |

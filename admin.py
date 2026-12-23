@@ -80,6 +80,8 @@ def _simpan(produk):
 def _berhasil(pesan):
     ke = " dan dikirim ke GitHub" if _github_aktif() else " (hanya di aplikasi, belum ke GitHub)"
     st.session_state.pesan = pesan + ke + "."
+    for kunci in [x for x in st.session_state if "_pic" in x or x.startswith("jumlah_pic")]:
+        del st.session_state[kunci]
     st.rerun()
 
 
@@ -128,7 +130,7 @@ def halaman(produk, ikon_bawaan, pindah):
     daftar = lambda teks: [b.strip().lstrip("-• ").strip() for b in teks.splitlines() if b.strip()]
     opsi = lambda dasar, kunci: list(dict.fromkeys(dasar + [x[kunci] for x in produk]))
 
-    with st.form(k("form")):
+    with st.container(border=True, key="form_produk"):
         nama = st.text_input("Nama produk", p.get("nama", ""), key=k("nama"))
         c1, c2 = st.columns(2)
         kategori_opsi, grup_opsi = opsi(KATEGORI, "kategori"), opsi(GRUP, "grup")
@@ -151,15 +153,21 @@ def halaman(produk, ikon_bawaan, pindah):
         sumber = st.text_input("Link sumber (opsional)", p.get("sumber", ""), key=k("sumber"))
         ketentuan = st.text_area("Catatan / ketentuan", p.get("ketentuan", "Syarat dapat berubah; konfirmasi ke petugas."), key=k("ket"))
         st.markdown("**PIC Sales khusus produk ini**")
-        st.caption("Kosongkan semua untuk memakai PIC 1 dan PIC 2 bawaan. Jika diisi, hanya PIC ini yang tampil di produk ini.")
+        st.caption("Kosongkan semua untuk memakai PIC bawaan. Jika diisi, hanya PIC ini yang tampil di produk ini. "
+                   "Untuk menghapus satu PIC, kosongkan semua isiannya lalu Simpan.")
         lama = p.get("pic", [])
+        jumlah = st.session_state.setdefault(k("jumlah_pic"), max(2, len(lama)))
         pic_isi = []
-        for n, kolom in enumerate(st.columns(2)):
+        for n in range(jumlah):
             isian = lama[n] if n < len(lama) else {}
-            with kolom:
+            if n % 2 == 0:
+                kolom = st.columns(2)
+            with kolom[n % 2]:
                 pic_isi.append({kunci: st.text_input(f"{label} PIC {n + 1}", isian.get(kunci, ""), key=k(f"pic{n}{kunci}")).strip()
                                 for kunci, label in [("nama", "Nama"), ("jabatan", "Jabatan"), ("wa", "No. WhatsApp"), ("email", "Email")]})
-        simpan = st.form_submit_button("Simpan", type="primary")
+        st.button("Tambah PIC", icon=":material/person_add:", key=k("tambah_pic"),
+                  on_click=lambda kunci=k("jumlah_pic"): st.session_state.update({kunci: st.session_state[kunci] + 1}))
+        simpan = st.button("Simpan", type="primary", key=k("simpan"), width="stretch")
 
     if simpan:
         pics, salah_pic = [], ""
