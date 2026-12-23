@@ -55,3 +55,55 @@
 .sorot {display:inline-block; margin:0 8px 8px 0; padding:8px 14px; border-radius:12px; background:#FFFBF0; border:1px solid #F4CF73; color:#2B3550; font-size:.84rem; font-weight:600}
 [class*="st-key-kartu_grup_"]:not([class*="detail"]) {height:100%; padding:18px 22px}
 @media (max-width:640px) {.kepala {flex-direction:column; gap:12px}}
+
+/* ===== Halaman detail produk ===== */
+.block-container:has(.st-key-detail_isi) {max-width:1320px}
+.st-key-remah {gap:10px}
+.st-key-remah > * {width:auto!important; flex:0 0 auto!important}
+.st-key-remah button p {color:#003D84; font-weight:500}
+.st-key-remah b {color:#0B1B36}
+.pisah {color:#8A94AA; margin-right:6px}
+.st-key-detail_menu,.st-key-detail_isi,.st-key-detail_sales {background:#fff; border:1px solid #DCE2EE; border-radius:20px; box-shadow:0 2px 8px #0b1f4512}
+.st-key-detail_menu {padding:18px 12px; gap:4px}
+.st-key-detail_isi {padding:30px 32px}
+.st-key-detail_sales {padding:24px 24px 26px}
+.judulmenu {padding:0 10px 6px; color:#6B7690; font-weight:700; font-size:.85rem}
+[class*="st-key-menu"] button {justify-content:flex-start; text-align:left; padding:11px 12px; border-radius:14px; min-height:52px}
+[class*="st-key-menu"] button > div {justify-content:flex-start; gap:12px}
+[class*="st-key-menu"] button p {color:#2B3550; font-weight:500}
+[class*="st-key-menu"] button span[data-testid="stIconMaterial"] {color:#003D84}
+[class*="st-key-menu"] button:hover {background:#F4F7FD}
+[class*="st-key-menuaktif_"] button {background:#EAF2FF}
+[class*="st-key-menuaktif_"] button p {color:#0A46B5; font-weight:700}
+.st-key-detail_isi .kepala {padding:0 0 6px}
+.st-key-detail_isi .lencana {margin:0; background:#EAF2FF; border-color:#C4D8FB; color:#0A46B5}
+.st-key-detail_isi h1 {font-size:1.75rem; padding:8px 0 4px; font-weight:800}
+.st-key-detail_isi .kepala p {margin:0; line-height:1.65}
+.st-key-detail_isi .sorot {display:flex; gap:12px; margin:0 0 10px; padding:12px 18px; background:#F7F9FC; border:1px solid #EDF0F6; border-radius:14px; font-size:.88rem}
+.st-key-detail_isi .sorot::before {content:"✦"; color:#003D84}
+.st-key-detail_isi [role="tablist"] {border-bottom:1px solid #E3E8F2; margin-top:10px}
+.st-key-detail_isi [role="tab"] {padding:8px 14px}
+.ringkas {color:#3D4861; font-size:1.02rem; line-height:1.7; margin-top:8px}
+.judul {font-weight:700; color:#0B1B36; margin:14px 0 10px}
+.stApp ul.daftar {display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px 24px; padding:0; margin:0 0 8px; list-style:none}
+.stApp ul.daftar li {display:flex; gap:12px; margin:0; padding:0; color:#4A546C; font-size:.92rem; line-height:1.55}
+.stApp ul.daftar li::before {content:"✓"; color:#E59A1F; font-weight:800}
+.catatan {margin-top:14px; padding-top:14px; border-top:1px solid #E3E8F2; color:#6B7690; font-size:.8rem}
+.judulsales {font-weight:800; color:#0B1B36; font-size:1.05rem}
+.judulsales::after {content:""; display:block; width:52px; height:3px; margin-top:8px; background:#E9A23B; border-radius:3px}
+.sales {display:flex; gap:16px; align-items:center; margin-top:4px}
+.sales b {display:block; color:#0B1B36; line-height:1.35}
+.sales span {display:block; color:#7A849C; font-size:.83rem; line-height:1.4}
+.avatar {width:58px; height:58px; flex:none; border-radius:14px; background:#163A7A; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.2rem}
+.info {margin-top:12px; font-size:.83rem; color:#3D4861; line-height:2; overflow-wrap:anywhere}
+.stApp .info a {display:block; color:#3D4861; text-decoration:none}
+.st-key-detail_sales [class*="st-key-pic_"] a {background:#E9A23B; border:0; border-radius:14px; padding:13px; color:#1F1600}
+.st-key-detail_sales [class*="st-key-pic_"] a:hover {background:#D98F25}
+.st-key-detail_sales [class*="st-key-pic_"] a p {color:#1F1600; font-weight:700}
+/* HP: isi produk dulu, lalu kontak, lalu menu produk lain */
+@media (max-width:640px) {
+ [data-testid="stColumn"]:has(.st-key-detail_isi) {order:1}
+ [data-testid="stColumn"]:has(.st-key-detail_sales) {order:2}
+ [data-testid="stColumn"]:has(.st-key-detail_menu) {order:3}
+ .st-key-detail_isi {padding:22px 18px}
+}
