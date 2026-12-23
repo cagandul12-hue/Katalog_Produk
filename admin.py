@@ -92,12 +92,37 @@ def halaman(produk, ikon_bawaan, pindah):
         ikon = st.selectbox("Ikon", ikon_opsi, index=ikon_opsi.index(ikon_kini), format_func=lambda i: i.replace("_", " "), key=k("ikon"))
         sumber = st.text_input("Link sumber (opsional)", p.get("sumber", ""), key=k("sumber"))
         ketentuan = st.text_area("Catatan / ketentuan", p.get("ketentuan", "Syarat dapat berubah; konfirmasi ke petugas."), key=k("ket"))
+        st.markdown("**PIC Sales khusus produk ini**")
+        st.caption("Kosongkan semua untuk memakai PIC 1 dan PIC 2 bawaan. Jika diisi, hanya PIC ini yang tampil di produk ini.")
+        lama = p.get("pic", [])
+        pic_isi = []
+        for n, kolom in enumerate(st.columns(2)):
+            isian = lama[n] if n < len(lama) else {}
+            with kolom:
+                pic_isi.append({kunci: st.text_input(f"{label} PIC {n + 1}", isian.get(kunci, ""), key=k(f"pic{n}{kunci}")).strip()
+                                for kunci, label in [("nama", "Nama"), ("jabatan", "Jabatan"), ("wa", "No. WhatsApp"), ("email", "Email")]})
         simpan = st.form_submit_button("Simpan", type="primary")
 
     if simpan:
+        pics, salah_pic = [], ""
+        for x in pic_isi:
+            if not any(x.values()):
+                continue
+            x["wa"] = re.sub(r"\D", "", x["wa"])
+            if x["wa"].startswith("0"):
+                x["wa"] = "62" + x["wa"][1:]
+            if not x["nama"] or not (x["wa"] or x["email"]):
+                salah_pic = "PIC khusus perlu nama, dan nomor WhatsApp atau email."
+            elif x["wa"] and not 9 <= len(x["wa"]) <= 15:
+                salah_pic = "Nomor WhatsApp PIC tidak valid."
+            elif x["email"] and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", x["email"]):
+                salah_pic = "Format email PIC tidak valid."
+            pics.append(x)
         if tujuan_baru.strip():
             tujuan = [*tujuan, tujuan_baru.strip()]
-        if not (nama.strip() and deskripsi.strip() and untuk):
+        if salah_pic:
+            st.error(salah_pic)
+        elif not (nama.strip() and deskripsi.strip() and untuk):
             st.error("Nama, deskripsi, dan 'Untuk' wajib diisi.")
         elif sumber.strip() and not sumber.strip().startswith(("https://", "http://")):
             st.error("Link sumber harus diawali https://")
@@ -111,7 +136,7 @@ def halaman(produk, ikon_bawaan, pindah):
             baru = {**p, "id": id_, "nama": nama.strip(), "kategori": kategori, "grup": grup, "deskripsi": deskripsi.strip(),
                     "untuk": untuk, "tujuan": tujuan, **{x: daftar(y) for x, y in isi.items()},
                     "min_dana": DANA[dana][0], "max_dana": DANA[dana][1], "ikon": ikon,
-                    "sumber": sumber.strip(), "ketentuan": ketentuan.strip()}
+                    "sumber": sumber.strip(), "ketentuan": ketentuan.strip(), "pic": pics}
             _simpan([baru if x["id"] == id_ else x for x in produk] if p else [*produk, baru])
             st.session_state.pesan = f"'{baru['nama']}' tersimpan."
             st.rerun()

@@ -187,7 +187,7 @@ def _form(produk):
     return x
 
 
-def halaman(produk, info, pindah, lihat, tombol_wa):
+def halaman(produk, pic_produk, pindah, lihat, tombol_wa):
     if st.button("← Beranda"):
         pindah("home")
     st.title("Rekomendasi untukmu")
@@ -227,7 +227,7 @@ def halaman(produk, info, pindah, lihat, tombol_wa):
                 if a.button("Lihat detail →", key=f"rek_{p['id']}"):
                     lihat(p["id"], "rekomendasi")
                 with b:
-                    tombol_wa(info["pic"][0], "Tanya PIC", f"wa_{p['id']}", f"Halo, saya ingin tanya tentang {p['nama']}.")
+                    tombol_wa(pic_produk(p)[0], "Tanya PIC", f"wa_{p['id']}", f"Halo, saya ingin tanya tentang {p['nama']}.")
         if gagal:
             with st.expander(f"Belum memenuhi syarat ({len(gagal)})"):
                 for _, p, _, _, tidak, _ in gagal:

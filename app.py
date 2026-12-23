@@ -41,6 +41,23 @@ def tombol_wa(pic, label, key, pesan="", lebar="content"):
         st.button(label, key=key, width=lebar, disabled=True, help="Isi nomor WhatsApp di data/info.json")
 
 
+def pic_produk(p):
+    """PIC khusus produk bila diisi lewat Kelola produk; bila tidak, PIC 1 dan 2."""
+    return p.get("pic") or INFO["pic"]
+
+
+def kartu_pic(pic, key, pesan=""):
+    with st.container(border=True, key=f"kontak_{key}"):
+        surel = pic.get("email", "")
+        tulis(f'<div class="orang"><i class="wa"></i>{e(pic["nama"])}</div><div class="jab">{e(pic["jabatan"])}</div>'
+              f'<div class="jab">{e(surel)}</div>')
+        a, b = st.columns(2)
+        with a:
+            tombol_wa(pic, "WhatsApp", f"pic_{key}", pesan, lebar="stretch")
+        if surel:
+            b.link_button("Email", f"mailto:{surel}", key=f"email_{key}", icon=":material/mail:", width="stretch")
+
+
 def grid(daftar, awalan):
     for i in range(0, len(daftar), 3):
         for kolom, p in zip(st.columns(3), daftar[i:i + 3]):
@@ -77,9 +94,8 @@ def beranda():
         tulis('<div class="orang">Kartu Kredit Mandiri</div><div class="jab">Jelajahi pilihan kartu</div>')
         st.link_button("Kunjungi situs", "https://mandirikartukredit.com", width="stretch")
     for i, (k, pic) in enumerate(zip(tiga[1:], INFO["pic"])):
-        with k.container(border=True, key=f"kontak_{i}"):
-            tulis(f'<div class="orang"><i class="wa"></i>{e(pic["nama"])}</div><div class="jab">{e(pic["jabatan"])}</div>')
-            tombol_wa(pic, "Chat WhatsApp", f"pic_{i}", lebar="stretch")
+        with k:
+            kartu_pic(pic, f"home{i}")
 
 
 def produk():
@@ -91,25 +107,30 @@ def produk():
         st.warning("Produk tidak ditemukan.")
         return
     with st.container(border=True, key="kartu_grup_detail"):
-        tulis(f'<div class="ikon">{ikon(detail)}</div>')
-        st.title(detail["nama"])
-        st.caption(detail["grup"])
-        st.write(detail["deskripsi"])
-        bagi = [("Fitur utama", "fitur"), ("Syarat & dokumen", "syarat"), ("Biaya & bunga", "biaya"), ("Cara pengajuan", "cara")]
-        bagi = [(j, detail.get(k)) for j, k in bagi if detail.get(k)]
-        for i in range(0, len(bagi), 2):
-            for k, (judul, isi) in zip(st.columns(2, gap="large"), bagi[i:i + 2]):
-                k.subheader(judul)
-                k.markdown("\n".join(f"- {x}" for x in isi).replace("$", "\\$"))
-        st.info(detail["ketentuan"])
-        if detail.get("sumber"):
-            st.link_button("Sumber informasi", detail["sumber"], icon=":material/open_in_new:")
-        tombol_wa(INFO["pic"][0], "Hubungi PIC", "wa_detail", f"Halo, saya ingin tanya tentang {detail['nama']}.")
+        sorot = "".join(f'<span class="sorot">✓ {e(x)}</span>' for x in detail.get("fitur", [])[:3])
+        tulis(f'<div class="kepala"><div class="ikon besar">{ikon(detail)}</div><div>'
+              f'<h1>{e(detail["nama"])} <span class="lencana">{e(detail["grup"])}</span></h1>'
+              f'<p>{e(detail["deskripsi"])}</p><div>{sorot}</div></div></div>')
+    bagi = [("Fitur utama", "fitur"), ("Syarat & dokumen", "syarat"), ("Biaya & bunga", "biaya"), ("Cara pengajuan", "cara")]
+    bagi = [(j, k, detail.get(k)) for j, k in bagi if detail.get(k)]
+    for i in range(0, len(bagi), 2):
+        for kolom, (judul, kunci, isi) in zip(st.columns(2), bagi[i:i + 2]):
+            with kolom.container(border=True, key=f"kartu_grup_{kunci}"):
+                st.subheader(judul)
+                st.markdown("\n".join(f"- {x}" for x in isi).replace("$", "\\$"))
+    st.info(detail["ketentuan"])
+    if detail.get("sumber"):
+        st.link_button("Sumber informasi", detail["sumber"], icon=":material/open_in_new:")
+    st.subheader("Hubungi PIC Sales")
+    daftar = pic_produk(detail)
+    for i, (kolom, pic) in enumerate(zip(st.columns(2), daftar)):
+        with kolom:
+            kartu_pic(pic, f"detail{i}", f"Halo, saya ingin tanya tentang {detail['nama']}.")
 
 
 def rekom():
     import rekomendasi
-    rekomendasi.halaman(PRODUK, INFO, pindah, lihat, tombol_wa)
+    rekomendasi.halaman(PRODUK, pic_produk, pindah, lihat, tombol_wa)
 
 
 def kelola():
