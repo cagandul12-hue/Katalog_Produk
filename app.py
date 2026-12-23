@@ -192,7 +192,8 @@ def produk():
         with st.container(key="detail_sales"):
             tulis('<div class="judulsales">Hubungi PIC Sales</div>')
             kontak_samping(detail)
-        if st.button("‹ Kembali ke rekomendasi" if asal == "rekomendasi" else "‹ Kembali ke beranda", key="kembali", type="tertiary"):
+        if st.button("Kembali ke rekomendasi" if asal == "rekomendasi" else "Kembali ke beranda", key="kembali",
+                     icon=":material/arrow_back:", width="stretch"):
             pindah(asal)
 
 

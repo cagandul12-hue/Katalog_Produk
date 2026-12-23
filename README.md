@@ -73,7 +73,23 @@ Ganti `assets/logo.png` atau `assets/banner.jpg` dengan nama file yang sama. Log
 2. Masukkan PIN. Setelah 5 kali salah, login dikunci 5 menit.
 3. Tambah atau ubah produk, lalu **Simpan**.
 
-**Penting untuk versi online:** perubahan dari menu ini bisa hilang saat aplikasi dimulai ulang. Setelah mengedit, klik **Unduh produk.json**, lalu upload ke GitHub menggantikan `data/produk.json`.
+## Menyimpan perubahan web ke GitHub
+
+Penyimpanan di Streamlit Cloud bersifat sementara. Agar perubahan dari Kelola produk tetap tersimpan, aplikasi perlu izin menulis ke repository ini.
+
+1. Di GitHub: foto profil > **Settings** > **Developer settings** > **Personal access tokens** > **Fine-grained tokens** > **Generate new token**.
+2. Pilih **Only select repositories** (repository aplikasi ini saja), lalu beri izin **Contents: Read and write**. Salin token yang muncul.
+3. Di Streamlit: **Settings > Secrets**, isi:
+
+```toml
+ADMIN_PIN = "pin-anda"
+GITHUB_TOKEN = "token-anda"
+GITHUB_REPO = "username/nama-repository"
+```
+
+Tambahkan `GITHUB_PATH` bila `produk.json` tidak berada di `data/produk.json`, dan `GITHUB_BRANCH` bila bukan cabang utama.
+
+Token sama seperti kata sandi: jangan ditulis di file yang di-upload. Jika kedaluwarsa, buat lagi dan ganti di Secrets.
 
 ## Rekomendasi
 

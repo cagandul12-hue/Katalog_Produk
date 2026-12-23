@@ -1,4 +1,5 @@
-import hmac, json, os, re, shutil, time
+import base64, hashlib, hmac, json, os, re, shutil, time
+import urllib.error, urllib.request
 from pathlib import Path
 import streamlit as st
 
@@ -14,19 +15,72 @@ def _percobaan():
     return {"salah": 0, "kunci": 0.0}
 
 
-def _pin():
+def _rahasia(nama, bawaan=""):
+    """Baca dari Secrets Streamlit, atau dari variabel lingkungan."""
     try:
-        return str(st.secrets["ADMIN_PIN"])
+        return str(st.secrets[nama]).strip()
     except Exception:
-        return os.environ.get("ADMIN_PIN", "")
+        return os.environ.get(nama, bawaan).strip()
+
+
+def _pin():
+    return _rahasia("ADMIN_PIN")
+
+
+def _github_aktif():
+    return bool(_rahasia("GITHUB_TOKEN") and _rahasia("GITHUB_REPO"))
+
+
+def _github(metode, url, isi=None):
+    permintaan = urllib.request.Request(url, method=metode, data=json.dumps(isi).encode() if isi else None, headers={
+        "Authorization": f"Bearer {_rahasia('GITHUB_TOKEN')}", "Accept": "application/vnd.github+json", "User-Agent": "pintar-mandiri"})
+    with urllib.request.urlopen(permintaan, timeout=20) as jawaban:
+        return json.load(jawaban)
+
+
+def _kirim_github(baru):
+    """Simpan produk.json ke GitHub. Mengembalikan pesan kesalahan, atau "" bila berhasil."""
+    repo, jalur = _rahasia("GITHUB_REPO"), _rahasia("GITHUB_PATH", "data/produk.json")
+    cabang = _rahasia("GITHUB_BRANCH")
+    url = f"https://api.github.com/repos/{repo}/contents/{jalur}"
+    try:
+        lama = _github("GET", url + (f"?ref={cabang}" if cabang else ""))
+        # Jangan menimpa perubahan yang dibuat langsung di GitHub dan belum sampai ke aplikasi.
+        isi_lokal = DATA.read_bytes()
+        if lama["sha"] != hashlib.sha1(b"blob %d\0" % len(isi_lokal) + isi_lokal).hexdigest():
+            return "Data di GitHub berbeda dengan data di aplikasi. Klik Reboot app di Streamlit, lalu ulangi."
+        kiriman = {"message": "Ubah data produk lewat web", "sha": lama["sha"], "content": base64.b64encode(baru).decode()}
+        if cabang:
+            kiriman["branch"] = cabang
+        _github("PUT", url, kiriman)
+    except urllib.error.HTTPError as galat:
+        arti = {401: "Token salah atau sudah kedaluwarsa.", 403: "Token belum diberi izin Contents: Read and write.",
+                404: "Repository atau file tidak ditemukan. Periksa GITHUB_REPO, GITHUB_PATH, dan akses token.",
+                409: "File baru saja berubah. Coba simpan lagi."}
+        return arti.get(galat.code, f"GitHub menolak (kode {galat.code}).")
+    except Exception:
+        return "Tidak bisa terhubung ke GitHub. Coba lagi."
+    return ""
 
 
 def _simpan(produk):
+    """Simpan data. Bila sinkron aktif, GitHub harus berhasil dulu."""
+    baru = json.dumps(produk, ensure_ascii=False, indent=1).encode("utf-8")
+    if _github_aktif() and (galat := _kirim_github(baru)):
+        st.error(f"Belum tersimpan. {galat}")
+        return False
     if DATA.exists():
         shutil.copy(DATA, DATA.with_name("produk.backup.json"))
     sementara = DATA.with_suffix(".tmp")
-    sementara.write_text(json.dumps(produk, ensure_ascii=False, indent=1), encoding="utf-8")
+    sementara.write_bytes(baru)
     sementara.replace(DATA)
+    return True
+
+
+def _berhasil(pesan):
+    ke = " dan dikirim ke GitHub" if _github_aktif() else " (hanya di aplikasi, belum ke GitHub)"
+    st.session_state.pesan = pesan + ke + "."
+    st.rerun()
 
 
 def _masuk():
@@ -61,6 +115,10 @@ def halaman(produk, ikon_bawaan, pindah):
     if pesan := st.session_state.pop("pesan", None):
         st.success(pesan)
     st.button("Keluar", on_click=lambda: st.session_state.pop("admin", None))
+    if _github_aktif():
+        st.caption("✅ Sinkron GitHub aktif.")
+    else:
+        st.warning("Sinkron GitHub belum aktif: perubahan bisa hilang saat aplikasi dimulai ulang. Lihat README.")
 
     BARU = "➕ Tambah produk baru"
     peta = {p["id"]: p for p in produk}
@@ -137,17 +195,15 @@ def halaman(produk, ikon_bawaan, pindah):
                     "untuk": untuk, "tujuan": tujuan, **{x: daftar(y) for x, y in isi.items()},
                     "min_dana": DANA[dana][0], "max_dana": DANA[dana][1], "ikon": ikon,
                     "sumber": sumber.strip(), "ketentuan": ketentuan.strip(), "pic": pics}
-            _simpan([baru if x["id"] == id_ else x for x in produk] if p else [*produk, baru])
-            st.session_state.pesan = f"'{baru['nama']}' tersimpan."
-            st.rerun()
+            if _simpan([baru if x["id"] == id_ else x for x in produk] if p else [*produk, baru]):
+                _berhasil(f"'{baru['nama']}' tersimpan")
 
     if p:
         with st.expander("Hapus produk ini"):
             yakin = st.checkbox(f"Ya, hapus {p['nama']}", key=k("yakin"))
             if st.button("Hapus", disabled=not yakin, key=k("hapus")):
-                _simpan([x for x in produk if x["id"] != pilih])
-                st.session_state.pesan = f"'{p['nama']}' dihapus."
-                st.rerun()
+                if _simpan([x for x in produk if x["id"] != pilih]):
+                    _berhasil(f"'{p['nama']}' dihapus")
 
     st.subheader("Cadangan data")
     st.download_button("Unduh produk.json", DATA.read_bytes(), "produk.json", "application/json")
@@ -159,6 +215,5 @@ def halaman(produk, ikon_bawaan, pindah):
         except Exception:
             st.error("Berkas tidak valid.")
         else:
-            _simpan(data)
-            st.session_state.pesan = "Data dipulihkan."
-            st.rerun()
+            if _simpan(data):
+                _berhasil("Data dipulihkan")
