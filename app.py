@@ -51,16 +51,24 @@ def pic_produk(p):
     return p.get("pic") or INFO["pic"]
 
 
+def baris_email(surel, subjek=""):
+    """Alamat email satu baris; ukuran huruf mengikuti panjang alamat, diklik membuka Gmail."""
+    ukuran = f"min(.82rem, {100 / (len(surel) * .56 + 2):.2f}cqw)"
+    return (f'<a href="{e(url_gmail(surel, subjek))}" target="_blank" title="{e(surel)}" '
+            f'style="font-size:{ukuran}">&#9993; {e(surel)}</a>')
+
+
 def kartu_pic(pic, key, pesan=""):
     with st.container(border=True, key=f"kontak_{key}"):
         surel = pic.get("email", "")
-        tulis(f'<div class="orang"><i class="wa"></i>{e(pic["nama"])}</div><div class="jab">{e(pic["jabatan"])}</div>'
-              f'<div class="jab">{e(surel)}</div>')
+        subjek = "Pertanyaan produk Bank Mandiri"
+        email = f'<div class="info">{baris_email(surel, subjek)}</div>' if surel else ""
+        tulis(f'<div class="orang"><i class="wa"></i>{e(pic["nama"])}</div><div class="jab">{e(pic["jabatan"])}</div>{email}')
         a, b = st.columns(2)
         with a:
             tombol_wa(pic, "WhatsApp", f"pic_{key}", pesan, lebar="stretch")
         if surel:
-            b.link_button("Email", f"mailto:{surel}", key=f"email_{key}", icon=":material/mail:", width="stretch")
+            b.link_button("Gmail", url_gmail(surel, subjek), key=f"gmail_{key}", width="stretch")
 
 
 def grid(daftar, awalan):
@@ -122,10 +130,7 @@ def kontak_samping(p):
         subjek = f"Pertanyaan tentang {p['nama']}"
         info = f'<div>&#9742; {e(wa)}</div>' if wa.isdigit() else ""
         if surel:
-            # Ukuran huruf mengikuti panjang alamat supaya tetap satu baris.
-            ukuran = f"min(.82rem, {100 / (len(surel) * .56 + 2):.2f}cqw)"
-            info += (f'<a href="{e(url_gmail(surel, subjek))}" target="_blank" title="{e(surel)}" '
-                     f'style="font-size:{ukuran}">&#9993; {e(surel)}</a>')
+            info += baris_email(surel, subjek)
         tulis(f'<div class="sales"><div class="avatar">{inisial}</div><div><b>{e(pic["nama"])}</b>'
               f'<span>{e(pic["jabatan"])}</span></div></div><div class="info">{info}</div>')
         with st.container(key=f"aksi{i}", horizontal=True, gap="small"):
@@ -214,7 +219,7 @@ st.markdown("<style>" + (ROOT / "assets" / "gaya.css").read_text()
             + f'.st-key-hero::before {{background-image:url(data:image/jpeg;base64,{banner})}}</style>', unsafe_allow_html=True)
 logo = gambar("logo.png")
 merek = f'<img src="data:image/png;base64,{logo}" alt="Bank Mandiri">' if logo else "<b>PINTAR Mandiri</b>"
-tulis(f'<div class="atas">{merek}<span class="cabang">{e(INFO.get("cabang", "KCP Klaten"))}</span></div>')
+tulis(f'<div class="atas">{merek}<span class="cabang">{e(INFO.get("cabang", "Mandiri KCP Klaten"))}</span></div>')
 
 # Logo Gmail: pakai assets/gmail.png bila ada, kalau tidak pakai ikon resmi dari server Google.
 berkas_gmail = gambar("gmail.png")

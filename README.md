@@ -1,6 +1,6 @@
 # PINTAR Mandiri
 
-**Pusat Informasi Produk & Layanan Terpadu** (KCP Klaten), aplikasi web sederhana berbasis Streamlit untuk mencari, membandingkan kebutuhan, dan menanyakan produk Bank Mandiri ke petugas.
+**Pusat Informasi Produk & Layanan Terpadu** (Mandiri KCP Klaten), aplikasi web sederhana berbasis Streamlit untuk mencari, membandingkan kebutuhan, dan menanyakan produk Bank Mandiri ke petugas.
 
 > Bukan situs resmi Bank Mandiri. Isi produk adalah ringkasan; syarat, bunga, dan biaya dapat berubah, jadi konfirmasikan ke petugas.
 
@@ -48,7 +48,7 @@ Setelah file di GitHub diganti, aplikasi memperbarui diri. Jika belum berubah, p
 
 ```json
 {
- "cabang": "KCP Klaten",
+ "cabang": "Mandiri KCP Klaten",
  "footer": "© 2026 Nama Anda",
  "pic": [
   {"nama": "Nama PIC", "jabatan": "Jabatan", "wa": "6281234567890", "email": "nama@contoh.co.id"}
@@ -57,7 +57,7 @@ Setelah file di GitHub diganti, aplikasi memperbarui diri. Jika belum berubah, p
 ```
 
 - `wa` ditulis angka saja, diawali `62`. Jika tidak valid, tombol WhatsApp nonaktif.
-- `cabang` boleh tidak diisi; tampilannya tetap "KCP Klaten".
+- `cabang` boleh tidak diisi; tampilannya tetap "Mandiri KCP Klaten".
 
 ### Produk
 
