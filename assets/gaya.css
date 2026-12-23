@@ -129,3 +129,13 @@
  [data-testid="stColumn"]:has(.st-key-detail_menu) {order:3}
  .st-key-detail_isi {padding:22px 18px}
 }
+
+/* Jarak judul agar tidak berdempetan (Streamlit memberi jarak bawah negatif) */
+.st-key-detail_menu [data-testid="stMarkdownContainer"], .st-key-detail_sales [data-testid="stMarkdownContainer"] {margin-bottom:0}
+.judulmenu {padding:2px 12px 10px; line-height:1.4}
+.sales {margin-top:8px}
+.st-key-detail_sales .info {margin:10px 0 2px}
+/* Tombol kembali di halaman detail */
+.st-key-detail_isi ~ div .st-key-kembali button, [data-testid="stColumn"] .st-key-kembali button {min-height:46px; border-radius:12px; background:#003D79; border:2px solid #003D79; box-shadow:0 3px 10px #003d7933}
+[data-testid="stColumn"] .st-key-kembali button :is(p,span) {color:#fff; font-weight:700}
+[data-testid="stColumn"] .st-key-kembali button:hover {background:#0A50A0}
