@@ -53,7 +53,7 @@ def pic_produk(p):
 
 def baris_email(surel, subjek=""):
     """Alamat email satu baris; ukuran huruf mengikuti panjang alamat, diklik membuka Gmail."""
-    ukuran = f"min(.82rem, {100 / (len(surel) * .56 + 2):.2f}cqw)"
+    ukuran = f"min(.74rem, {100 / (len(surel) * .56 + 2):.2f}cqw)"
     return (f'<a href="{e(url_gmail(surel, subjek))}" target="_blank" title="{e(surel)}" '
             f'style="font-size:{ukuran}">&#9993; {e(surel)}</a>')
 
@@ -156,7 +156,7 @@ def produk():
             ke_grup(detail["grup"])
         tulis(f'<span class="pisah">›</span> <b>{e(detail["nama"])}</b>')
 
-    menu, isi, samping = st.columns([2.2, 5.2, 3.1], gap="medium")
+    menu, isi, samping = st.columns([2.2, 5.7, 2.5], gap="medium")
 
     with menu.container(key="detail_menu"):
         tulis(f'<div class="judulmenu">{e(detail["grup"])}</div>')
