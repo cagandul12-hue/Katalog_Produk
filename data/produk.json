@@ -178,17 +178,6 @@
    "Siapkan dokumen",
    "Bank menganalisis dan memutuskan",
    "Jika disetujui, setujui Perjanjian Kredit"
-  ],
-  "min_dana": 0,
-  "max_dana": 1,
-  "ikon": "person",
-  "pic": [
-   {
-    "nama": "Yasinta Putri Handayani",
-    "jabatan": "Relationship Manager Personal Loan",
-    "wa": "6288232235936",
-    "email": "yasinta.handayani@bankmandiri.co.id"
-   }
   ]
  },
  {
@@ -401,8 +390,8 @@
   "id": "kum",
   "kategori": "Kredit",
   "grup": "UMKM & SME",
-  "nama": "Kredit Usaha Mikro",
-  "deskripsi": "Modal kerja atau investasi untuk usaha mikro.",
+  "nama": "Kredit Usaha Mikro (KUM)",
+  "deskripsi": "Kredit untuk pengusaha mikro, untuk kebutuhan modal kerja atau investasi.",
   "untuk": [
    "Usaha"
   ],
@@ -412,22 +401,25 @@
   ],
   "fitur": [
    "Limit hingga Rp500 juta",
-   "Tenor hingga 5 tahun",
-   "Cicilan bulanan tetap",
+   "Jangka waktu sampai 5 tahun",
+   "Angsuran tetap setiap bulan",
    "Agunan: objek yang dibiayai dan aset tetap"
   ],
-  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "ketentuan": "Diringkas dari dokumen resmi Bank Mandiri (RIPLAY), dicek 23 Desember 2026. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
   "syarat": [
    "KTP-el, KK, akta nikah/cerai (jika ada)",
    "NPWP untuk limit di atas Rp50 juta",
    "NIB atau surat keterangan usaha",
    "Tabungan Rupiah atas nama pemohon"
   ],
-  "sumber": "https://www.bankmandiri.co.id/documents/20143/576636849/KUM.pdf/59d54762-f70e-4168-d447-c223dd7888a0?t=1776934059565",
+  "sumber": "https://www.bankmandiri.co.id/documents/20143/576636849/KUM-RIPLAY+070726.pdf/f66590bf-3043-134c-3868-76028591a48b?t=1783498026522",
   "max_dana": 0,
   "biaya": [
-   "Bunga flat mulai 0,71%–0,84% per bulan (efektif 15,35%–18,09% p.a.), tergantung program",
-   "Biaya lain mengikuti tingkat limit; konfirmasi ke petugas"
+   "Top up: mulai 0,90% flat per bulan (efektif 19,49% per tahun)",
+   "Pernah KUR/KUM: mulai 0,87% flat per bulan (efektif 18,85% per tahun)",
+   "Nasabah lain sesuai program: mulai 0,89% flat per bulan (efektif 19,09% per tahun)",
+   "Program turunan K1/MECLP: mulai 0,73% flat per bulan, limit s.d. Rp350 juta",
+   "Biaya layanan dan provisi sekitar 0,50%–1,00% dari limit, sesuai besar pinjaman"
   ],
   "cara": [
    "Umum: datang ke cabang Bank Mandiri atau hubungi Mandiri Call 14000",
@@ -438,8 +430,8 @@
   "id": "kur",
   "kategori": "Kredit",
   "grup": "UMKM & SME",
-  "nama": "Kredit Usaha Rakyat",
-  "deskripsi": "Kredit program pemerintah untuk usaha produktif.",
+  "nama": "Kredit Usaha Rakyat (KUR)",
+  "deskripsi": "Kredit modal kerja atau investasi program pemerintah untuk usaha produktif.",
   "untuk": [
    "Usaha"
   ],
@@ -448,11 +440,12 @@
    "Investasi usaha"
   ],
   "fitur": [
-   "Super Mikro s.d. Rp10 juta; Mikro s.d. Rp100 juta; Kecil s.d. Rp500 juta",
-   "Bunga 6%–9% p.a. sesuai sektor dan frekuensi pengajuan",
-   "Tenor hingga 5 tahun"
+   "Limit hingga Rp500 juta (Super Mikro, Mikro, Kecil)",
+   "Bunga 6%–9% per tahun, sesuai sektor dan frekuensi pengajuan",
+   "Jangka waktu sampai 5 tahun",
+   "Proses dan persyaratan sederhana"
   ],
-  "ketentuan": "Diringkas dari situs resmi Bank Mandiri (diakses 22 Desember 2026). Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "ketentuan": "Diringkas dari dokumen resmi Bank Mandiri (RIPLAY), dicek 23 Desember 2026. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
   "syarat": [
    "Usaha produktif berjalan min. 6 bulan",
    "NIB atau surat keterangan usaha",
@@ -464,7 +457,10 @@
   "biaya": [
    "Provisi 0%",
    "Administrasi Rp0 s.d. Rp3.500.000 sesuai limit",
-   "Pelunasan dipercepat: 8% sisa pokok (penuh), 4% (sebagian)"
+   "Pelunasan dipercepat: 8% sisa pokok (penuh), 4% (sebagian)",
+   "Ilustrasi bunga 6%: Rp10 juta 12 bulan ≈ Rp860.664 per bulan",
+   "Ilustrasi bunga 6%: Rp50 juta 36 bulan ≈ Rp1.521.097 per bulan",
+   "Ilustrasi bunga 6%: Rp100 juta 60 bulan ≈ Rp1.933.280 per bulan"
   ],
   "cara": [
    "Umum: datang ke cabang Bank Mandiri atau hubungi Mandiri Call 14000",
