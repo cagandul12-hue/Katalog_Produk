@@ -52,7 +52,8 @@ def _masuk():
 
 
 def halaman(produk, ikon_bawaan, pindah):
-    st.button("← Beranda", on_click=pindah)
+    if st.button("← Beranda"):
+        pindah("home")
     st.title("Kelola Produk")
     if not st.session_state.get("admin"):
         _masuk()

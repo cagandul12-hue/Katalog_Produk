@@ -100,6 +100,19 @@ def nilai(pid, x):
         syarat(umur >= 21, "usia minimal 21 tahun")
         syarat(gaji >= 10, "Livin' Everyday perlu penghasilan Rp10 juta")
         plus(2, "bebas iuran tahunan (Livin' Everyday)")
+    elif pid == "tagihan":
+        syarat(dana > 500, "limit dimulai di atas Rp500 juta")
+        plus(2, "membiayai invoice ke prinsipal")
+        cek.append("perlu rekomendasi prinsipal")
+    elif pid in ("va", "autodebit", "smartacc"):
+        syarat(x.get("badan"), "untuk perusahaan")
+        plus(2, "membantu kelola penerimaan perusahaan")
+    elif pid == "corporate":
+        syarat(x.get("badan"), "untuk perusahaan")
+        plus(3, "kontrol pengeluaran karyawan")
+        cek.append("perlu kerja sama (PKS) dengan Mandiri")
+    elif pid == "simakmur":
+        if gaji < 3: plus(2, "tanpa saldo minimum dan admin")
     elif pid == "tabrencana":
         syarat(18 <= umur < 70, "usia 18–70 tahun")
         plus(4, "setoran otomatis dengan asuransi gratis")
@@ -137,42 +150,46 @@ def rupiah(label, key, awal):
 
 
 def _form(produk):
-    x = {"siapa": st.radio("Saya mencari untuk", ["Pribadi", "Usaha"], horizontal=True)}
+    for kunci, awal in {"r_umur": 30, "r_lama": 2.0, "r_siapa": "Pribadi"}.items():
+        st.session_state.setdefault(kunci, awal)
+    x = {"siapa": st.radio("Saya mencari untuk", ["Pribadi", "Usaha"], horizontal=True, key="r_siapa")}
     opsi = sorted({t for p in produk if x["siapa"] in p["untuk"] for t in p["tujuan"]})
-    x["tujuan"] = st.multiselect("Kebutuhan (boleh lebih dari satu)", opsi, placeholder="Pilih kebutuhan")
+    st.session_state.r_tujuan = [t for t in st.session_state.get("r_tujuan", []) if t in opsi]
+    x["tujuan"] = st.multiselect("Kebutuhan (boleh lebih dari satu)", opsi, placeholder="Pilih kebutuhan", key="r_tujuan")
     perlu = {p["id"] for p in produk if x["siapa"] in p["untuk"] and set(p["tujuan"]) & set(x["tujuan"])}
     kredit = any(p["kategori"] == "Kredit" and p["id"] in perlu for p in produk)
-    x["nama"] = st.text_input("Nama nasabah (opsional)")
+    x["nama"] = st.text_input("Nama nasabah (opsional)", key="r_nama")
     if x["siapa"] == "Pribadi":
-        x["umur"] = st.number_input("Usia", 17, 80, 30)
-        x["kerja"] = st.selectbox("Pekerjaan", ["Pegawai tetap", "Pegawai kontrak", "Wiraswasta", "Profesional", "Pensiunan", "Pelajar/Mahasiswa"])
-        x["gaji"] = rupiah("Penghasilan per bulan (Rp)", "gaji", 8_000_000)
-        x["menikah"] = st.checkbox("Sudah menikah")
-        x["payroll"] = st.checkbox("Gaji dibayar lewat Mandiri")
+        x["umur"] = st.number_input("Usia", 17, 80, key="r_umur")
+        x["kerja"] = st.selectbox("Pekerjaan", ["Pegawai tetap", "Pegawai kontrak", "Wiraswasta", "Profesional", "Pensiunan", "Pelajar/Mahasiswa"], key="r_kerja")
+        x["gaji"] = rupiah("Penghasilan per bulan (Rp)", "r_gaji", 8_000_000)
+        x["menikah"] = st.checkbox("Sudah menikah", key="r_menikah")
+        x["payroll"] = st.checkbox("Gaji dibayar lewat Mandiri", key="r_payroll")
         if perlu & {"deposito", "prioritas", "private", "epe", "reksadana", "obligasi"}:
-            x["kelolaan"] = rupiah("Total tabungan & investasi (Rp)", "kelolaan", 20_000_000)
+            x["kelolaan"] = rupiah("Total tabungan & investasi (Rp)", "r_kelolaan", 20_000_000)
         if perlu & {"deposito", "reksadana", "obligasi"}:
-            x["risiko"] = st.radio("Profil risiko", ["Aman", "Seimbang", "Berani"], horizontal=True)
+            x["risiko"] = st.radio("Profil risiko", ["Aman", "Seimbang", "Berani"], horizontal=True, key="r_risiko")
         if kredit:
-            x["aset"] = st.checkbox("Sudah punya properti bersertifikat")
+            x["aset"] = st.checkbox("Sudah punya properti bersertifikat", key="r_aset")
         if "flpp" in perlu:
-            x["zona"] = st.selectbox("Wilayah", ["Jawa (luar Jabodetabek), Sumatera, NTT, NTB", "Kalimantan, Sulawesi, Kepri, Babel, Maluku, Bali", "Papua", "Jabodetabek"])
+            x["zona"] = st.selectbox("Wilayah", ["Jawa (luar Jabodetabek), Sumatera, NTT, NTB", "Kalimantan, Sulawesi, Kepri, Babel, Maluku, Bali", "Papua", "Jabodetabek"], key="r_zona")
     else:
-        x["badan"] = st.radio("Bentuk usaha", ["Perorangan", "Badan usaha"], horizontal=True) == "Badan usaha"
-        x["lama"] = st.number_input("Lama usaha (tahun)", 0.0, 100.0, 2.0, 0.5)
-        x["omzet"] = rupiah("Omzet per bulan (Rp)", "omzet", 50_000_000)
+        x["badan"] = st.radio("Bentuk usaha", ["Perorangan", "Badan usaha"], horizontal=True, key="r_badan") == "Badan usaha"
+        x["lama"] = st.number_input("Lama usaha (tahun)", 0.0, 100.0, step=0.5, key="r_lama")
+        x["omzet"] = rupiah("Omzet per bulan (Rp)", "r_omzet", 50_000_000)
         if "api" in perlu:
-            x["erp"] = st.checkbox("Sudah memakai ERP / sistem digital")
+            x["erp"] = st.checkbox("Sudah memakai ERP / sistem digital", key="r_erp")
         if kredit:
-            x["agunan"] = st.checkbox("Punya agunan")
-            x["kredit_lain"] = st.checkbox("Pernah menerima kredit komersial di atas Rp20 juta")
+            x["agunan"] = st.checkbox("Punya agunan", key="r_agunan")
+            x["kredit_lain"] = st.checkbox("Pernah menerima kredit komersial di atas Rp20 juta", key="r_kredit_lain")
     if kredit:
-        x["dana"] = rupiah("Dana yang dibutuhkan (Rp)", "dana", 100_000_000)
+        x["dana"] = rupiah("Dana yang dibutuhkan (Rp)", "r_dana", 100_000_000)
     return x
 
 
-def halaman(produk, info, pindah, ikon, tombol_wa):
-    st.button("← Beranda", on_click=pindah)
+def halaman(produk, info, pindah, lihat, tombol_wa):
+    if st.button("← Beranda"):
+        pindah("home")
     st.title("Rekomendasi untukmu")
     st.write("Ceritakan profil dan kebutuhanmu. Hasilnya disertai alasan dan hal yang perlu dicek.")
     kiri, kanan = st.columns([2, 3], gap="large")
@@ -207,7 +224,8 @@ def halaman(produk, info, pindah, ikon, tombol_wa):
                 tulis = f'<div class="tingkat">{label}</div><div class="nama">{e(p["nama"])}</div><div class="des">{e(p["deskripsi"])}</div><div>{chips}</div>'
                 st.markdown(tulis, unsafe_allow_html=True)
                 a, b = st.columns(2)
-                a.button("Lihat detail →", key=f"rek_{p['id']}", on_click=pindah, kwargs={"produk": p["id"]})
+                if a.button("Lihat detail →", key=f"rek_{p['id']}"):
+                    lihat(p["id"], "rekomendasi")
                 with b:
                     tombol_wa(info["pic"][0], "Tanya PIC", f"wa_{p['id']}", f"Halo, saya ingin tanya tentang {p['nama']}.")
         if gagal:

@@ -14,7 +14,7 @@
 Upload semua isi folder ke GitHub, lalu di share.streamlit.io pilih Create app, main file `app.py`.
 
 ## Kelola produk (pakai PIN)
-- Klik "Kelola produk" di bagian bawah halaman, atau buka alamat aplikasi + `?hal=admin`.
+- Klik "Kelola produk" di bagian bawah halaman, atau buka alamat aplikasi + `/kelola`.
 - PIN ada di `.streamlit/secrets.toml`; ganti sesuai keinginan.
 - Di Streamlit Cloud: jangan upload secrets.toml ke GitHub. Isi `ADMIN_PIN = "..."` di menu Settings > Secrets.
 - Di Streamlit Cloud, perubahan dari menu admin bisa HILANG saat aplikasi dimulai ulang. Setelah mengedit, unduh `produk.json` dari menu admin lalu upload ke GitHub menggantikan `data/produk.json`.
