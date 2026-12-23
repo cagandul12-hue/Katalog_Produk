@@ -447,6 +447,22 @@
   "cara": [
    "Umum: datang ke cabang Bank Mandiri atau hubungi Mandiri Call 14000",
    "Siapkan dokumen usaha dan buka Tabungan Mandiri"
+  ],
+  "min_dana": 0,
+  "ikon": "storefront",
+  "pic": [
+   {
+    "nama": "Nanang",
+    "jabatan": "Mikro Banking Manager",
+    "wa": "6285729006098",
+    "email": ""
+   },
+   {
+    "nama": "Erna",
+    "jabatan": "Sales Generalist Productive (SGP)",
+    "wa": "6281393123829",
+    "email": ""
+   }
   ]
  },
  {
