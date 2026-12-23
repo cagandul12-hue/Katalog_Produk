@@ -13,7 +13,7 @@
 [class*="st-key-kartu_"]:not([class*="kartu_grup"]):not([class*="kartu_form"]):not([class*="kartu_hasil"]) {min-height:212px; transition:border-color .15s, box-shadow .15s}
 [class*="st-key-kartu_"]:not([class*="kartu_grup"]):not([class*="kartu_form"]):hover {border-color:#003D84!important; box-shadow:0 8px 20px #0b1f4524}
 [class*="st-key-kartu_"] > div:last-child:has(button) {margin-top:auto}
-[class*="st-key-kontak"] {height:158px; justify-content:space-between}
+[class*="st-key-kontak"] {min-height:196px; height:100%; justify-content:space-between}
 .orang,.nama {color:#0B1B36; font-weight:700; font-size:1.02rem}
 .jab {color:#5A6680; font-size:.86rem}
 .nama {margin-top:12px}
@@ -47,3 +47,11 @@
 [class*="st-key-pic_"] :is(a,button) > * {flex:0 0 auto; width:auto}
 .st-key-ke_admin {align-self:center}
 [data-testid="stPills"] button p, [data-testid="stButtonGroup"] button p {font-weight:700}
+.kepala {display:flex; gap:22px; align-items:flex-start; padding:8px 4px}
+.ikon.besar {width:72px; height:72px; border-radius:18px; font-size:38px; flex:none}
+.kepala h1 {font-size:1.7rem; color:#0B1B36; padding:0 0 6px}
+.kepala p {color:#44516B}
+.lencana {display:inline-block; vertical-align:middle; margin-left:8px; padding:3px 12px; border-radius:999px; background:#FFF4D9; border:1px solid #F4CF73; color:#8A5200; font-size:.75rem; font-weight:700}
+.sorot {display:inline-block; margin:0 8px 8px 0; padding:8px 14px; border-radius:12px; background:#FFFBF0; border:1px solid #F4CF73; color:#2B3550; font-size:.84rem; font-weight:600}
+[class*="st-key-kartu_grup_"]:not([class*="detail"]) {height:100%; padding:18px 22px}
+@media (max-width:640px) {.kepala {flex-direction:column; gap:12px}}
