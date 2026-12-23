@@ -9,6 +9,8 @@ PRODUK, INFO = baca("produk.json"), baca("info.json")
 GARIS = {"tabungan":"account_balance_wallet","tabbisnis":"account_balance_wallet","giro":"task","deposito":"savings","ksm":"person","kpr":"home","takeover":"home_work","multiguna":"real_estate_agent","kkb":"directions_car","kmk":"work","ki":"bar_chart","kum":"storefront","kur":"handshake","debit":"credit_card","cc":"credit_card","emoney":"contactless","reksadana":"trending_up","obligasi":"receipt_long","asuransi":"shield","livin":"smartphone","kopra":"business_center","merchant":"point_of_sale","edc":"point_of_sale"}
 IKON = {"Simpanan":"👛","Kredit Retail":"🏠","UMKM & SME":"🏪","Kartu":"💳","Investasi & Asuransi":"📈","Digital & Merchant":"📱"}
 
+ikon = lambda p: p.get("ikon") or GARIS.get(p["id"], "account_balance")
+
 st.set_page_config(page_title="PINTAR Mandiri", page_icon="💡", layout="wide")
 st.markdown("""<style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -68,7 +70,7 @@ def tombol_wa(pic, label, key, pesan=""):
 
 def kartu(p, awalan, pesan_wa=False):
     with st.container(border=True, key=f"kartu_{awalan}_{p['id']}"):
-        tulis(f'<div class="ikon">{GARIS[p["id"]]}</div><div class="nama">{e(p["nama"])}</div>')
+        tulis(f'<div class="ikon">{ikon(p)}</div><div class="nama">{e(p["nama"])}</div>')
         st.caption(p["deskripsi"])
         if pesan_wa:
             for f in p["fitur"][:3]:
@@ -79,24 +81,29 @@ def kartu(p, awalan, pesan_wa=False):
 
 logo = gambar("logo.png")
 merek = f'<img src="data:image/png;base64,{logo}" alt="Bank Mandiri">' if logo else "<b>PINTAR Mandiri</b>"
-tulis(f'<div class="atas" id="atas">{merek}<span>{e(INFO.get("cabang", ""))}</span></div>')
+tulis(f'<div class="atas" id="atas">{merek}</div>')
 q = st.query_params
 detail = next((p for p in PRODUK if p["id"] == q.get("produk")), None)
 
-if detail:
+if q.get("hal") == "admin":
+    import admin
+    admin.halaman(PRODUK, GARIS, pindah)
+
+elif detail:
     st.button("← Beranda", on_click=pindah)
     with st.container(border=True, key="kartu_grup_detail"):
-        tulis(f'<div class="ikon">{GARIS[detail["id"]]}</div>')
+        tulis(f'<div class="ikon">{ikon(detail)}</div>')
         st.title(detail["nama"])
         st.caption(detail["grup"])
         st.write(detail["deskripsi"])
-        kolom = st.columns(2, gap="large")
-        for k, judul, isi in zip(kolom, ("Fitur utama", "Syarat & dokumen"), (detail["fitur"], detail["syarat"])):
-            if isi:
+        bagi = [("Fitur utama", "fitur"), ("Syarat & dokumen", "syarat"), ("Biaya & bunga", "biaya"), ("Cara pengajuan", "cara")]
+        bagi = [(j, detail.get(k)) for j, k in bagi if detail.get(k)]
+        for i in range(0, len(bagi), 2):
+            for k, (judul, isi) in zip(st.columns(2, gap="large"), bagi[i:i+2]):
                 k.subheader(judul)
-                k.markdown("\n".join(f"- {x}" for x in isi))
+                k.markdown("\n".join(f"- {x}" for x in isi).replace("$", "\\$"))
         st.info(detail["ketentuan"])
-        if detail["sumber"]:
+        if detail.get("sumber"):
             st.link_button("Sumber resmi Bank Mandiri", detail["sumber"], icon=":material/open_in_new:")
         tombol_wa(INFO["pic"][0], "Hubungi PIC", "wa_detail", f"Halo, saya ingin tanya tentang {detail['nama']}.")
 
@@ -146,12 +153,16 @@ else:
           '<a class="cta" href="?hal=rekomendasi" target="_self">Cari produk yang cocok →</a></div></div>')
     tulis('<a class="bantu" href="#pic" target="_self">🎧 <b>Butuh Bantuan?</b><br>Hubungi PIC Sales kami</a>')
     st.header("Kategori Produk")
-    tulis('<div class="menu"><a href="#rekening" target="_self">Rekening Bisnis</a><a href="#retail" target="_self">Kredit Retail</a><a href="#umkm" target="_self">UMKM &amp; SME</a><a href="#simpanan" target="_self">Simpanan</a><a href="#kartu" target="_self">Kartu</a><a href="#investasi" target="_self">Investasi</a><a href="#digital" target="_self">Digital</a></div><div id="rekening"></div>')
-    cari = lambda *ids: [p for i in ids for p in PRODUK if p["id"] == i]
+    URUT = ["Kredit Retail", "UMKM & SME", "Simpanan", "Kartu", "Investasi & Asuransi", "Digital & Merchant"]
+    grup = URUT + sorted({p["grup"] for p in PRODUK} - set(URUT))
+    badan = [p for i in ("tabbisnis", "giro") for p in PRODUK if p["id"] == i]
+    isi_grup = {g: [p for p in PRODUK if p["grup"] == g and p not in badan] for g in grup}
+    menu = "".join(f'<a href="#g{n}" target="_self">{e(g)}</a>' for n, g in enumerate(grup) if isi_grup[g])
+    tulis(f'<div class="menu"><a href="#rekening" target="_self">Rekening Bisnis</a>{menu}</div><div id="rekening"></div>')
     with st.container(key="badan"):
         teks, *dua = st.columns([1.2, 1, 1], gap="medium")
         teks.markdown('<p><b>● REKENING BADAN</b></p><div class="judul">Kelola Keuangan Bisnis Lebih Mudah &amp; Aman</div><p>Solusi rekening untuk mendukung aktivitas bisnis perusahaan Anda.</p>', unsafe_allow_html=True)
-        for kolom, p in zip(dua, cari("tabbisnis", "giro")):
+        for kolom, p in zip(dua, badan):
             with kolom:
                 kartu(p, "badan")
     def bagian(judul, ikon, sub, daftar, jangkar):
@@ -163,12 +174,15 @@ else:
                 for k, p in zip(st.columns(3), daftar[i:i+3]):
                     with k:
                         kartu(p, "home")
-    bagian("Kredit Retail", "shopping_basket", "Solusi pembiayaan untuk kebutuhan pribadi Anda", cari("ksm","kpr","takeover","multiguna","kkb"), "retail")
-    bagian("UMKM & SME", "storefront", "Solusi pembiayaan untuk usaha Anda", cari("kmk","ki","kum","kur","edc","merchant"), "umkm")
-    bagian("Simpanan", "savings", "Simpan dan kelola dana", cari("tabungan","deposito"), "simpanan")
-    bagian("Kartu", "credit_card", "Transaksi lebih praktis", cari("debit","emoney"), "kartu")
-    bagian("Investasi & Asuransi", "trending_up", "Kembangkan dan lindungi aset", cari("reksadana","obligasi","asuransi"), "investasi")
-    bagian("Digital", "smartphone", "Layanan perbankan digital", cari("livin","kopra"), "digital")
+    KET = {"Kredit Retail": ("shopping_basket", "Solusi pembiayaan untuk kebutuhan pribadi Anda"),
+           "UMKM & SME": ("storefront", "Solusi pembiayaan untuk usaha Anda"),
+           "Simpanan": ("savings", "Simpan dan kelola dana"),
+           "Kartu": ("credit_card", "Transaksi lebih praktis"),
+           "Investasi & Asuransi": ("trending_up", "Kembangkan dan lindungi aset"),
+           "Digital & Merchant": ("smartphone", "Layanan digital dan merchant")}
+    for n, g in enumerate(grup):
+        if isi_grup[g]:
+            bagian(g, *KET.get(g, ("category", "Produk lainnya")), isi_grup[g], f"g{n}")
     tulis('<div id="pic"></div>')
     biru, kontak = st.columns([2, 1])
     with biru.container(key="kk"):
@@ -193,4 +207,4 @@ else:
         st.write(f"Hubungi {INFO['pic'][0]['nama']}")
         tombol_wa(INFO["pic"][0], "Hubungi PIC Sales", "wa_bantuan")
 
-tulis(f'<div class="kaki">{e(INFO["footer"])}<br>Bukan situs resmi Bank Mandiri.</div>')
+tulis(f'<div class="kaki">{e(INFO["footer"])}<br>Bukan situs resmi Bank Mandiri.<br><a href="?hal=admin" target="_self">🔒 Kelola produk</a></div>')
