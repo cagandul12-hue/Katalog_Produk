@@ -18,3 +18,6 @@ Upload semua isi folder ke GitHub, lalu di share.streamlit.io pilih Create app, 
 - PIN ada di `.streamlit/secrets.toml`; ganti sesuai keinginan.
 - Di Streamlit Cloud: jangan upload secrets.toml ke GitHub. Isi `ADMIN_PIN = "..."` di menu Settings > Secrets.
 - Di Streamlit Cloud, perubahan dari menu admin bisa HILANG saat aplikasi dimulai ulang. Setelah mengedit, unduh `produk.json` dari menu admin lalu upload ke GitHub menggantikan `data/produk.json`.
+
+## Rekomendasi
+Aturan kelayakan dan urutan ada di `rekomendasi.py`. Produk baru dari menu admin muncul berdasarkan tujuan yang dipilih, tanpa aturan khusus.

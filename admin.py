@@ -3,8 +3,8 @@ from pathlib import Path
 import streamlit as st
 
 DATA = Path(__file__).parent / "data" / "produk.json"
-KATEGORI = ["Simpanan", "Kredit", "Kartu", "Investasi & Asuransi", "Digital & Merchant"]
-GRUP = ["Simpanan", "Kredit Retail", "UMKM & SME", "Kartu", "Investasi & Asuransi", "Digital & Merchant"]
+KATEGORI = ["Simpanan", "Kredit", "Kartu", "Investasi & Asuransi", "Digital & Merchant", "Wealth Management", "Layanan Bisnis", "Transaksi & Layanan"]
+GRUP = ["Simpanan", "Kredit Retail", "UMKM & SME", "Kartu", "Investasi & Asuransi", "Digital & Merchant", "Wealth Management", "Layanan Bisnis", "Transaksi & Layanan"]
 DANA = {"Semua jumlah": (0, 1), "Sampai Rp500 juta": (0, 0), "Di atas Rp500 juta": (1, 1)}
 WAJIB = {"id", "nama", "kategori", "grup", "deskripsi", "untuk", "tujuan", "fitur", "ketentuan"}
 
@@ -86,7 +86,7 @@ def halaman(produk, ikon_bawaan, pindah):
         tujuan_baru = st.text_input("Tujuan baru (opsional)", key=k("tujbaru"))
         rentang = (p.get("min_dana", 0), p.get("max_dana", 1))
         dana = st.selectbox("Rentang dana (khusus kredit)", list(DANA), index=list(DANA.values()).index(rentang), key=k("dana"))
-        ikon_opsi = sorted(set(ikon_bawaan.values()) | {"account_balance"})
+        ikon_opsi = sorted(set(ikon_bawaan.values()) | {x["ikon"] for x in produk if x.get("ikon")} | {"account_balance"})
         ikon_kini = p.get("ikon") or ikon_bawaan.get(p.get("id"), "account_balance")
         ikon = st.selectbox("Ikon", ikon_opsi, index=ikon_opsi.index(ikon_kini), format_func=lambda i: i.replace("_", " "), key=k("ikon"))
         sumber = st.text_input("Link sumber (opsional)", p.get("sumber", ""), key=k("sumber"))
