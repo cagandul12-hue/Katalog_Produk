@@ -79,7 +79,7 @@ else:
     tulis(f'<div class="hero">{foto}<div class="isi"><h1>Solusi Keuangan Tepat untuk Setiap Kebutuhan</h1>'
           '<p>PINTAR Mandiri, Pusat Informasi Produk &amp; Layanan Terpadu: simpanan, kredit, kartu, investasi, asuransi, digital &amp; merchant.</p>'
           ''
-          '<a class="cta" href="?hal=rekomendasi" target="_self">Temukan produk yang cocok →</a></div></div>')
+          '<a class="cta" href="?hal=rekomendasi" target="_self">Temukan produk yang cocok →<i class="titik"></i></a></div></div>')
     st.header("Produk & layanan")
     cari = st.text_input("Cari produk", placeholder="Cari produk, mis. QRIS, KPR, deposito", label_visibility="collapsed")
     if cari.strip():
@@ -101,7 +101,7 @@ else:
         st.link_button("Kunjungi situs", "https://mandirikartukredit.com", width="stretch")
     for i, (k, pic) in enumerate(zip(tiga[1:], INFO["pic"])):
         with k.container(border=True, key=f"kontak_{i}"):
-            tulis(f'<div class="orang">{e(pic["nama"])}</div><div class="jab">{e(pic["jabatan"])}</div>')
+            tulis(f'<div class="orang"><i class="wa"></i>{e(pic["nama"])}</div><div class="jab">{e(pic["jabatan"])}</div>')
             tombol_wa(pic, "Chat WhatsApp", f"pic_{i}", lebar="stretch")
 
 tulis(f'<div class="kaki">{e(INFO["footer"])}<br>Bukan situs resmi Bank Mandiri.<br><a href="?hal=admin" target="_self">Kelola produk</a></div>')

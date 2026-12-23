@@ -1,5 +1,6 @@
 """Rekomendasi personal berbasis profil. Aturan di bawah diambil dari syarat produk;
 urutan prioritasnya adalah panduan awal, bukan kebijakan resmi bank."""
+import re
 from html import escape as e
 import streamlit as st
 
@@ -122,6 +123,19 @@ def nilai(pid, x):
     return s, ya, cek, tidak
 
 
+def _format(key):
+    angka = re.sub(r"\D", "", st.session_state[key])[:13]
+    st.session_state[key] = f"{int(angka):,}".replace(",", ".") if angka else ""
+
+
+def rupiah(label, key, awal):
+    """Isian nominal dengan titik ribuan. Hasilnya dalam juta, dipakai aturan kelayakan."""
+    st.session_state.setdefault(key, f"{awal:,}".replace(",", "."))
+    st.session_state[key] = st.session_state[key]  # tetap tersimpan saat kolom disembunyikan
+    st.text_input(label, key=key, on_change=_format, args=(key,), placeholder="contoh 8.000.000")
+    return int(re.sub(r"\D", "", st.session_state[key]) or 0) / 1_000_000
+
+
 def _form(produk):
     x = {"siapa": st.radio("Saya mencari untuk", ["Pribadi", "Usaha"], horizontal=True)}
     opsi = sorted({t for p in produk if x["siapa"] in p["untuk"] for t in p["tujuan"]})
@@ -132,11 +146,11 @@ def _form(produk):
     if x["siapa"] == "Pribadi":
         x["umur"] = st.number_input("Usia", 17, 80, 30)
         x["kerja"] = st.selectbox("Pekerjaan", ["Pegawai tetap", "Pegawai kontrak", "Wiraswasta", "Profesional", "Pensiunan", "Pelajar/Mahasiswa"])
-        x["gaji"] = st.number_input("Penghasilan per bulan (Rp juta)", 0.0, 10000.0, 6.0, 0.5)
+        x["gaji"] = rupiah("Penghasilan per bulan (Rp)", "gaji", 8_000_000)
         x["menikah"] = st.checkbox("Sudah menikah")
         x["payroll"] = st.checkbox("Gaji dibayar lewat Mandiri")
         if perlu & {"deposito", "prioritas", "private", "epe", "reksadana", "obligasi"}:
-            x["kelolaan"] = st.number_input("Total tabungan & investasi (Rp juta)", 0, 1000000, 20, 10)
+            x["kelolaan"] = rupiah("Total tabungan & investasi (Rp)", "kelolaan", 20_000_000)
         if perlu & {"deposito", "reksadana", "obligasi"}:
             x["risiko"] = st.radio("Profil risiko", ["Aman", "Seimbang", "Berani"], horizontal=True)
         if kredit:
@@ -146,14 +160,14 @@ def _form(produk):
     else:
         x["badan"] = st.radio("Bentuk usaha", ["Perorangan", "Badan usaha"], horizontal=True) == "Badan usaha"
         x["lama"] = st.number_input("Lama usaha (tahun)", 0.0, 100.0, 2.0, 0.5)
-        x["omzet"] = st.number_input("Omzet per bulan (Rp juta)", 0, 1000000, 50, 10)
+        x["omzet"] = rupiah("Omzet per bulan (Rp)", "omzet", 50_000_000)
         if "api" in perlu:
             x["erp"] = st.checkbox("Sudah memakai ERP / sistem digital")
         if kredit:
             x["agunan"] = st.checkbox("Punya agunan")
             x["kredit_lain"] = st.checkbox("Pernah menerima kredit komersial di atas Rp20 juta")
     if kredit:
-        x["dana"] = st.number_input("Dana yang dibutuhkan (Rp juta)", 1, 25000, 100, 10)
+        x["dana"] = rupiah("Dana yang dibutuhkan (Rp)", "dana", 100_000_000)
     return x
 
 
