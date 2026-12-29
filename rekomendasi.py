@@ -206,13 +206,21 @@ def samarkan(teks):
     return re.sub(r"\d{13,}", "[nomor]", teks)
 
 
-def _tanya_ai(cerita, semua_tujuan):
+def daftar_tujuan(produk, siapa):
+    return sorted({t for p in produk if siapa in p["untuk"] for t in p["tujuan"]})
+
+
+def _tanya_ai(cerita, produk):
     perintah = (
-        "Ubah cerita nasabah menjadi isian form. Jawab HANYA objek JSON. Kunci yang boleh dipakai: "
-        'siapa ("Pribadi" atau "Usaha"), tujuan (daftar, pilih hanya dari daftar di bawah), umur, '
+        "Ubah cerita nasabah menjadi isian form bank. Jawab HANYA objek JSON. Kunci yang boleh dipakai: "
+        'siapa ("Pribadi" atau "Usaha"), tujuan (daftar), umur, '
         f"kerja (salah satu: {', '.join(KERJA)}), gaji (rupiah per bulan), dana (rupiah yang ingin dipinjam), "
         "tenor (tahun), lama (lama usaha, tahun), omzet (rupiah per bulan), menikah (boolean), aset (boolean, punya properti). "
-        "Jangan menebak: hapus kunci yang tidak disebut. Daftar tujuan: " + json.dumps(semua_tujuan, ensure_ascii=False))
+        'Kebutuhan apa pun untuk memulai, menjalankan, atau mengembangkan usaha berarti siapa="Usaha". '
+        "siapa dan tujuan WAJIB diisi. Tulis tujuan persis seperti di daftar yang sesuai dengan siapa. "
+        "Selain itu jangan menebak: hapus kunci yang tidak disebut. Angka rupiah ditulis penuh, misalnya 500 juta = 500000000. "
+        f"Daftar tujuan Pribadi: {json.dumps(daftar_tujuan(produk, 'Pribadi'), ensure_ascii=False)}. "
+        f"Daftar tujuan Usaha: {json.dumps(daftar_tujuan(produk, 'Usaha'), ensure_ascii=False)}.")
     isi = {"model": _rahasia("AI_MODEL", "openai/gpt-oss-20b"), "temperature": 0, "response_format": {"type": "json_object"},
            "messages": [{"role": "system", "content": perintah}, {"role": "user", "content": cerita}]}
     permintaan = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=json.dumps(isi).encode(), headers={
@@ -226,11 +234,16 @@ def bersihkan(d, produk):
     def angka(v, bawah, atas):
         return v if isinstance(v, (int, float)) and not isinstance(v, bool) and bawah <= v <= atas else None
 
-    siapa = d.get("siapa") if d.get("siapa") in ("Pribadi", "Usaha") else "Pribadi"
-    opsi = {t for p in produk if siapa in p["untuk"] for t in p["tujuan"]}
-    hasil = {"r_siapa": siapa}
-    tujuan = d.get("tujuan") if isinstance(d.get("tujuan"), list) else []
-    hasil["r_tujuan"] = [t for t in tujuan if isinstance(t, str) and t in opsi]
+    mentah = d.get("tujuan")
+    mentah = [mentah] if isinstance(mentah, str) else mentah if isinstance(mentah, list) else []
+    minta = {t.strip().casefold() for t in mentah if isinstance(t, str)}
+    cocok = {s: [t for t in daftar_tujuan(produk, s) if t.casefold() in minta] for s in ("Pribadi", "Usaha")}
+    siapa = d.get("siapa") if d.get("siapa") in cocok else "Pribadi"
+    # Bila kebutuhannya hanya ada di jenis nasabah yang lain, ikuti kebutuhannya.
+    lain = "Usaha" if siapa == "Pribadi" else "Pribadi"
+    if len(cocok[lain]) > len(cocok[siapa]):
+        siapa = lain
+    hasil = {"r_siapa": siapa, "r_tujuan": cocok[siapa]}
     if (v := angka(d.get("umur"), 17, 80)) is not None:
         hasil["r_umur"] = int(v)
     if d.get("kerja") in KERJA:
@@ -248,28 +261,60 @@ def bersihkan(d, produk):
     return hasil
 
 
+# Cadangan bila AI tidak mengenali kebutuhan: (pola kata, siapa, tujuan).
+KATA_KUNCI = [
+    (r"usaha|warung|toko|dagang|bisnis|modal|umkm", "Usaha", "Modal kerja"),
+    (r"renovasi", "Pribadi", "Renovasi rumah"),
+    (r"(beli|kpr|cicil)\w*\s+(rumah|apartemen|ruko)|\bkpr\b", "Pribadi", "Beli rumah"),
+    (r"motor|mobil|kendaraan", "Pribadi", "Beli kendaraan"),
+    (r"sekolah|kuliah|pendidikan|biaya|pinjam|butuh (uang|dana)", "Pribadi", "Pendidikan & kebutuhan lain"),
+    (r"nabung|menabung|tabungan", "Pribadi", "Menabung & transaksi"),
+    (r"invest|deposito|reksa", "Pribadi", "Investasi"),
+    (r"asuransi|perlindungan", "Pribadi", "Perlindungan"),
+]
+
+
+def dari_kata_kunci(cerita):
+    """Tebakan sederhana dari kata dalam cerita, termasuk nominal seperti "500 juta"."""
+    teks, hasil = cerita.casefold(), {}
+    for pola, siapa, tujuan in KATA_KUNCI:
+        if re.search(pola, teks):
+            hasil = {"siapa": siapa, "tujuan": [tujuan]}
+            break
+    if m := re.search(r"(\d+(?:[.,]\d+)?)\s*(juta|jt|miliar|milyar)", teks):
+        hasil["dana"] = float(m[1].replace(",", ".")) * (1e6 if m[2] in ("juta", "jt") else 1e9)
+    return hasil
+
+
 def _isi_otomatis(produk):
     st.session_state.pop("ai_pesan", None)
     cerita = st.session_state.get("ai_cerita", "").strip()
     if not cerita:
         st.session_state.ai_pesan = "Tulis dulu kebutuhanmu."
         return
+    jawaban, masalah = {}, ""
     if st.session_state.get("ai_jumlah", 0) >= 10:
-        st.session_state.ai_pesan = "Batas pemakaian AI di sesi ini tercapai. Isi form secara manual."
-        return
-    st.session_state.ai_jumlah = st.session_state.get("ai_jumlah", 0) + 1
-    try:
-        hasil = bersihkan(_tanya_ai(samarkan(cerita), sorted({t for p in produk for t in p["tujuan"]})), produk)
-    except urllib.error.HTTPError as galat:
-        st.session_state.ai_pesan = ("Kuota gratis AI sedang habis. Coba lagi nanti atau isi form manual." if galat.code == 429
-                                     else f"AI tidak bisa dipakai (kode {galat.code}). Isi form manual.")
-        return
-    except Exception:
-        st.session_state.ai_pesan = "AI sedang tidak bisa dihubungi. Isi form manual."
+        masalah = "Batas pemakaian AI di sesi ini tercapai."
+    else:
+        st.session_state.ai_jumlah = st.session_state.get("ai_jumlah", 0) + 1
+        try:
+            jawaban = _tanya_ai(samarkan(cerita), produk)
+        except urllib.error.HTTPError as galat:
+            masalah = "Kuota gratis AI sedang habis." if galat.code == 429 else f"AI menolak permintaan (kode {galat.code})."
+        except Exception:
+            masalah = "AI sedang tidak bisa dihubungi."
+    hasil = bersihkan(jawaban if isinstance(jawaban, dict) else {}, produk)
+    if not hasil["r_tujuan"]:
+        cadangan = bersihkan({**(jawaban if isinstance(jawaban, dict) else {}), **dari_kata_kunci(cerita)}, produk)
+        if cadangan["r_tujuan"]:
+            hasil = cadangan
+    if not hasil["r_tujuan"]:
+        st.session_state.ai_pesan = f"{masalah} Kebutuhannya belum dikenali. Pilih sendiri di kolom Kebutuhan.".strip()
         return
     st.session_state.update(hasil)
-    st.session_state.ai_pesan = ("Form sudah diisi. Periksa lagi sebelum memakai hasilnya." if hasil["r_tujuan"]
-                                 else "Kebutuhannya belum dikenali. Pilih sendiri di kolom Kebutuhan.")
+    ringkas = f"{hasil['r_siapa']}, {', '.join(hasil['r_tujuan'])}" + (f", Rp{hasil['r_dana']}" if "r_dana" in hasil else "")
+    periksa = " Periksa juga Lama usaha; isi 0 bila usaha belum berjalan." if hasil["r_siapa"] == "Usaha" and "r_lama" not in hasil else ""
+    st.session_state.ai_pesan = f"{masalah} Form sudah diisi: {ringkas}.{periksa}".strip()
 
 
 def _format(key):
