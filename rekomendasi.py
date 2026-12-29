@@ -281,9 +281,27 @@ def dari_kata_kunci(cerita):
         if re.search(pola, teks):
             hasil = {"siapa": siapa, "tujuan": [tujuan]}
             break
-    if m := re.search(r"(\d+(?:[.,]\d+)?)\s*(juta|jt|miliar|milyar)", teks):
-        hasil["dana"] = float(m[1].replace(",", ".")) * (1e6 if m[2] in ("juta", "jt") else 1e9)
+    # Nominal: kata sebelum angka menentukan apakah itu gaji, omzet, atau dana yang dibutuhkan.
+    for m in re.finditer(r"(\d+(?:[.,]\d+)?)\s*(juta|jt|miliar|milyar)", teks):
+        sebelum = teks[max(0, m.start() - 25):m.start()]
+        label = re.findall(r"gaji|penghasilan|pendapatan|omzet|omset|butuh|pinjam|modal|dana|kredit|beli|renovasi|motor|mobil|rumah", sebelum)
+        kunci = {"gaji": "gaji", "penghasilan": "gaji", "pendapatan": "gaji", "omzet": "omzet", "omset": "omzet"}.get(label[-1] if label else "", "dana")
+        hasil.setdefault(kunci, float(m[1].replace(",", ".")) * (1e6 if m[2] in ("juta", "jt") else 1e9))
+    if m := re.search(r"(?:cicil|tenor|jangka)\D{0,20}?(\d+)\s*(?:tahun|thn)", teks):
+        hasil["tenor"] = int(m[1])
+    if m := re.search(r"(?:usaha|warung|toko|berjalan|sudah)\D{0,25}?(\d+)\s*(?:tahun|thn)", teks):
+        if "cicil" not in m[0] and "tenor" not in m[0]:
+            hasil["lama"] = int(m[1])
+    if re.search(r"(mau|ingin|akan)\s+(buat|buka|mulai|merintis)\w*\s+(usaha|warung|toko|bisnis)|untuk buat usaha", teks):
+        hasil.setdefault("lama", 0)
     return hasil
+
+
+# Isian yang dikembalikan ke awal setiap kali tombol AI ditekan, agar sisa cerita lama tidak terbawa.
+AWAL_ISIAN = {"r_umur": 30, "r_kerja": "Pegawai tetap", "r_gaji": "8.000.000", "r_dana": "100.000.000",
+              "r_omzet": "50.000.000", "r_tenor": 5, "r_lama": 2.0, "r_menikah": False, "r_aset": False}
+NAMA_ISIAN = {"r_umur": "usia {}", "r_kerja": "{}", "r_gaji": "gaji Rp{}", "r_dana": "dana Rp{}",
+              "r_omzet": "omzet Rp{}", "r_tenor": "tenor {} tahun", "r_lama": "lama usaha {:g} tahun"}
 
 
 def _isi_otomatis(produk):
@@ -293,7 +311,7 @@ def _isi_otomatis(produk):
         st.session_state.ai_pesan = "Tulis dulu kebutuhanmu."
         return
     jawaban, masalah = {}, ""
-    if st.session_state.get("ai_jumlah", 0) >= 10:
+    if st.session_state.get("ai_jumlah", 0) >= 30:
         masalah = "Batas pemakaian AI di sesi ini tercapai."
     else:
         st.session_state.ai_jumlah = st.session_state.get("ai_jumlah", 0) + 1
@@ -303,18 +321,22 @@ def _isi_otomatis(produk):
             masalah = "Kuota gratis AI sedang habis." if galat.code == 429 else f"AI menolak permintaan (kode {galat.code})."
         except Exception:
             masalah = "AI sedang tidak bisa dihubungi."
-    hasil = bersihkan(jawaban if isinstance(jawaban, dict) else {}, produk)
+    jawaban = jawaban if isinstance(jawaban, dict) else {}
+    tebakan = dari_kata_kunci(cerita)
+    # Jawaban AI didahulukan; hal yang terlewat diisi dari kata dalam cerita.
+    gabung = {**tebakan, **{k: v for k, v in jawaban.items() if v not in (None, "", [])}}
+    hasil = bersihkan(gabung, produk)
     if not hasil["r_tujuan"]:
-        cadangan = bersihkan({**(jawaban if isinstance(jawaban, dict) else {}), **dari_kata_kunci(cerita)}, produk)
-        if cadangan["r_tujuan"]:
-            hasil = cadangan
+        hasil = bersihkan({**gabung, **{k: tebakan[k] for k in ("siapa", "tujuan") if k in tebakan}}, produk)
     if not hasil["r_tujuan"]:
-        st.session_state.ai_pesan = f"{masalah} Kebutuhannya belum dikenali. Pilih sendiri di kolom Kebutuhan.".strip()
+        st.session_state.r_tujuan = []  # hasil cerita sebelumnya tidak ditampilkan lagi
+        st.session_state.ai_pesan = f"{masalah} Kebutuhan dari teks ini belum dikenali. Perjelas ceritanya atau pilih sendiri.".strip()
         return
-    st.session_state.update(hasil)
-    ringkas = f"{hasil['r_siapa']}, {', '.join(hasil['r_tujuan'])}" + (f", Rp{hasil['r_dana']}" if "r_dana" in hasil else "")
+    st.session_state.update({**AWAL_ISIAN, **hasil})
+    rincian = [NAMA_ISIAN[k].format(v) for k, v in hasil.items() if k in NAMA_ISIAN]
+    ringkas = ", ".join([hasil["r_siapa"], *hasil["r_tujuan"], *rincian])
     periksa = " Periksa juga Lama usaha; isi 0 bila usaha belum berjalan." if hasil["r_siapa"] == "Usaha" and "r_lama" not in hasil else ""
-    st.session_state.ai_pesan = f"{masalah} Form sudah diisi: {ringkas}.{periksa}".strip()
+    st.session_state.ai_pesan = f"{masalah} Form diisi dari teks terbaru: {ringkas}. Isian lain kembali ke awal.{periksa}".strip()
 
 
 def _format(key):
