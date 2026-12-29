@@ -1,6 +1,6 @@
 """Rekomendasi personal berbasis profil. Aturan di bawah diambil dari syarat produk;
 urutan prioritasnya adalah panduan awal, bukan kebijakan resmi bank."""
-import re
+import json, os, re, urllib.error, urllib.request
 from html import escape as e
 import streamlit as st
 
@@ -136,6 +136,142 @@ def nilai(pid, x):
     return s, ya, cek, tidak
 
 
+# Bunga (% per tahun, anuitas) dan tenor maksimal (tahun) dari ringkasan di data produk.
+TENOR_MAKS = {"ksm": 15, "kpr": 30, "takeover": 30, "multiguna": 10, "kkb": 5, "kmk": 5, "ki": 10, "kum": 5, "kur": 5, "flpp": 40}
+BATAS_WAJAR = 35  # % penghasilan; patokan umum, bukan ketentuan bank
+
+
+def angsuran(pinjaman, tahun, bunga, flat=False):
+    """Cicilan per bulan. bunga: % per tahun (anuitas) atau % per bulan bila flat."""
+    n = int(tahun * 12)
+    if flat:
+        return pinjaman / n + pinjaman * bunga / 100
+    r = bunga / 100 / 12
+    return pinjaman / n if r == 0 else pinjaman * r / (1 - (1 + r) ** -n)
+
+
+def rp(angka):
+    return "Rp" + f"{round(angka):,}".replace(",", ".")
+
+
+def perkiraan(pid, x):
+    """Kembalikan (kalimat cicilan, catatan, terlalu_berat) atau None bila bukan pinjaman berangsuran."""
+    if pid == "tagihan" or not x.get("dana"):
+        return None
+    pinjaman = x["dana"] * 1_000_000
+    maks = TENOR_MAKS.get(pid, 10)
+    if pid == "multiguna" and x.get("kerja") == "Wiraswasta":
+        maks = 7
+    tahun = min(x.get("tenor", 5), maks)
+    if pid == "kur":
+        rendah, tinggi, dasar = angsuran(pinjaman, tahun, 6), angsuran(pinjaman, tahun, 9), "bunga 6%–9% per tahun"
+    elif pid == "kum":
+        rendah = tinggi = angsuran(pinjaman, tahun, 0.9, flat=True)
+        dasar = "bunga 0,90% flat per bulan"
+    elif pid in ("flpp", "ksm"):
+        bunga = 5 if pid == "flpp" else 8.25
+        rendah = tinggi = angsuran(pinjaman, tahun, bunga)
+        dasar = "bunga 5% tetap" if pid == "flpp" else "bunga mulai 8,25% efektif (bisa lebih tinggi)"
+    elif x.get("bunga"):
+        rendah = tinggi = angsuran(pinjaman, tahun, x["bunga"])
+        dasar = f"asumsi bunga {x['bunga']:g}% per tahun"
+    else:
+        return "", "Bunga resmi belum ada di data. Isi \"Asumsi bunga\" untuk menghitung cicilan.", False
+    nilai_cicilan = rp(rendah) if round(rendah) == round(tinggi) else f"{rp(rendah)} – {rp(tinggi)}"
+    teks = f"≈ {nilai_cicilan} per bulan, {tahun} tahun"
+    catatan = dasar + (f"; tenor dibatasi {maks} tahun" if x.get("tenor", 5) > maks else "")
+    berat = False
+    if x["siapa"] == "Pribadi" and x.get("gaji"):
+        porsi = (tinggi + x.get("cicilan_lain", 0) * 1_000_000) / (x["gaji"] * 1_000_000) * 100
+        berat = round(porsi) > BATAS_WAJAR
+        catatan += f"; total cicilan {porsi:.0f}% dari penghasilan"
+    return teks, catatan, berat
+
+
+# ---------- Isi form otomatis dengan AI (Groq, paket gratis) ----------
+KERJA = ["Pegawai tetap", "Pegawai kontrak", "Wiraswasta", "Profesional", "Pensiunan", "Pelajar/Mahasiswa"]
+
+
+def _rahasia(nama, bawaan=""):
+    try:
+        return str(st.secrets[nama]).strip()
+    except Exception:
+        return os.environ.get(nama, bawaan).strip()
+
+
+def samarkan(teks):
+    """Buang nomor HP, NIK/nomor rekening, dan email sebelum teks dikirim ke AI."""
+    teks = re.sub(r"\S+@\S+", "[email]", teks)
+    teks = re.sub(r"(?<!\d)(?:\+?62|0)8(?:[\s-]?\d){7,12}", "[nomor]", teks)
+    return re.sub(r"\d{13,}", "[nomor]", teks)
+
+
+def _tanya_ai(cerita, semua_tujuan):
+    perintah = (
+        "Ubah cerita nasabah menjadi isian form. Jawab HANYA objek JSON. Kunci yang boleh dipakai: "
+        'siapa ("Pribadi" atau "Usaha"), tujuan (daftar, pilih hanya dari daftar di bawah), umur, '
+        f"kerja (salah satu: {', '.join(KERJA)}), gaji (rupiah per bulan), dana (rupiah yang ingin dipinjam), "
+        "tenor (tahun), lama (lama usaha, tahun), omzet (rupiah per bulan), menikah (boolean), aset (boolean, punya properti). "
+        "Jangan menebak: hapus kunci yang tidak disebut. Daftar tujuan: " + json.dumps(semua_tujuan, ensure_ascii=False))
+    isi = {"model": _rahasia("AI_MODEL", "openai/gpt-oss-20b"), "temperature": 0, "response_format": {"type": "json_object"},
+           "messages": [{"role": "system", "content": perintah}, {"role": "user", "content": cerita}]}
+    permintaan = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=json.dumps(isi).encode(), headers={
+        "Authorization": f"Bearer {_rahasia('GROQ_API_KEY')}", "Content-Type": "application/json", "User-Agent": "pintar-mandiri"})
+    with urllib.request.urlopen(permintaan, timeout=30) as jawaban:
+        return json.loads(json.load(jawaban)["choices"][0]["message"]["content"])
+
+
+def bersihkan(d, produk):
+    """Hanya terima nilai yang masuk akal. Hasilnya siap dimasukkan ke isian form."""
+    def angka(v, bawah, atas):
+        return v if isinstance(v, (int, float)) and not isinstance(v, bool) and bawah <= v <= atas else None
+
+    siapa = d.get("siapa") if d.get("siapa") in ("Pribadi", "Usaha") else "Pribadi"
+    opsi = {t for p in produk if siapa in p["untuk"] for t in p["tujuan"]}
+    hasil = {"r_siapa": siapa}
+    tujuan = d.get("tujuan") if isinstance(d.get("tujuan"), list) else []
+    hasil["r_tujuan"] = [t for t in tujuan if isinstance(t, str) and t in opsi]
+    if (v := angka(d.get("umur"), 17, 80)) is not None:
+        hasil["r_umur"] = int(v)
+    if d.get("kerja") in KERJA:
+        hasil["r_kerja"] = d["kerja"]
+    for asal, kunci in (("gaji", "r_gaji"), ("dana", "r_dana"), ("omzet", "r_omzet")):
+        if (v := angka(d.get(asal), 1, 10**12)) is not None:
+            hasil[kunci] = f"{int(v):,}".replace(",", ".")
+    if (v := angka(d.get("tenor"), 1, 40)) is not None:
+        hasil["r_tenor"] = int(v)
+    if (v := angka(d.get("lama"), 0, 100)) is not None:
+        hasil["r_lama"] = float(v)
+    for asal, kunci in (("menikah", "r_menikah"), ("aset", "r_aset")):
+        if isinstance(d.get(asal), bool):
+            hasil[kunci] = d[asal]
+    return hasil
+
+
+def _isi_otomatis(produk):
+    st.session_state.pop("ai_pesan", None)
+    cerita = st.session_state.get("ai_cerita", "").strip()
+    if not cerita:
+        st.session_state.ai_pesan = "Tulis dulu kebutuhanmu."
+        return
+    if st.session_state.get("ai_jumlah", 0) >= 10:
+        st.session_state.ai_pesan = "Batas pemakaian AI di sesi ini tercapai. Isi form secara manual."
+        return
+    st.session_state.ai_jumlah = st.session_state.get("ai_jumlah", 0) + 1
+    try:
+        hasil = bersihkan(_tanya_ai(samarkan(cerita), sorted({t for p in produk for t in p["tujuan"]})), produk)
+    except urllib.error.HTTPError as galat:
+        st.session_state.ai_pesan = ("Kuota gratis AI sedang habis. Coba lagi nanti atau isi form manual." if galat.code == 429
+                                     else f"AI tidak bisa dipakai (kode {galat.code}). Isi form manual.")
+        return
+    except Exception:
+        st.session_state.ai_pesan = "AI sedang tidak bisa dihubungi. Isi form manual."
+        return
+    st.session_state.update(hasil)
+    st.session_state.ai_pesan = ("Form sudah diisi. Periksa lagi sebelum memakai hasilnya." if hasil["r_tujuan"]
+                                 else "Kebutuhannya belum dikenali. Pilih sendiri di kolom Kebutuhan.")
+
+
 def _format(key):
     angka = re.sub(r"\D", "", st.session_state[key])[:13]
     st.session_state[key] = f"{int(angka):,}".replace(",", ".") if angka else ""
@@ -150,7 +286,7 @@ def rupiah(label, key, awal):
 
 
 def _form(produk):
-    for kunci, awal in {"r_umur": 30, "r_lama": 2.0, "r_siapa": "Pribadi"}.items():
+    for kunci, awal in {"r_umur": 30, "r_lama": 2.0, "r_siapa": "Pribadi", "r_tenor": 5, "r_bunga": 0.0}.items():
         st.session_state.setdefault(kunci, awal)
     x = {"siapa": st.radio("Saya mencari untuk", ["Pribadi", "Usaha"], horizontal=True, key="r_siapa")}
     opsi = sorted({t for p in produk if x["siapa"] in p["untuk"] for t in p["tujuan"]})
@@ -161,7 +297,7 @@ def _form(produk):
     x["nama"] = st.text_input("Nama nasabah (opsional)", key="r_nama")
     if x["siapa"] == "Pribadi":
         x["umur"] = st.number_input("Usia", 17, 80, key="r_umur")
-        x["kerja"] = st.selectbox("Pekerjaan", ["Pegawai tetap", "Pegawai kontrak", "Wiraswasta", "Profesional", "Pensiunan", "Pelajar/Mahasiswa"], key="r_kerja")
+        x["kerja"] = st.selectbox("Pekerjaan", KERJA, key="r_kerja")
         x["gaji"] = rupiah("Penghasilan per bulan (Rp)", "r_gaji", 8_000_000)
         x["menikah"] = st.checkbox("Sudah menikah", key="r_menikah")
         x["payroll"] = st.checkbox("Gaji dibayar lewat Mandiri", key="r_payroll")
@@ -184,6 +320,12 @@ def _form(produk):
             x["kredit_lain"] = st.checkbox("Pernah menerima kredit komersial di atas Rp20 juta", key="r_kredit_lain")
     if kredit:
         x["dana"] = rupiah("Dana yang dibutuhkan (Rp)", "r_dana", 100_000_000)
+        x["tenor"] = st.number_input("Jangka waktu (tahun)", 1, 40, key="r_tenor")
+        if x["siapa"] == "Pribadi":
+            x["cicilan_lain"] = rupiah("Cicilan lain per bulan (Rp)", "r_cicilan", 0)
+        if perlu & {"kpr", "takeover", "multiguna", "kkb", "kmk", "ki"}:
+            x["bunga"] = st.number_input("Asumsi bunga (% per tahun)", 0.0, 40.0, step=0.25, key="r_bunga",
+                                         help="Tanyakan bunga yang berlaku ke petugas. 0 = belum diisi.")
     return x
 
 
@@ -194,6 +336,13 @@ def halaman(produk, pic_produk, pindah, lihat, tombol_wa):
     st.write("Ceritakan profil dan kebutuhanmu. Hasilnya disertai alasan dan hal yang perlu dicek.")
     kiri, kanan = st.columns([2, 3], gap="large")
     with kiri.container(border=True, key="kartu_form"):
+        if _rahasia("GROQ_API_KEY"):
+            st.text_area("Ceritakan kebutuhanmu (dibantu AI)", key="ai_cerita", max_chars=500,
+                         placeholder="Contoh: saya wiraswasta, warung sudah 2 tahun, butuh modal 50 juta, dicicil 3 tahun")
+            st.button("Isi form otomatis", icon=":material/auto_awesome:", on_click=_isi_otomatis, args=(produk,))
+            st.caption("Jangan tulis nama, nomor HP, NIK, atau rekening. Teks diproses layanan AI pihak ketiga (Groq).")
+            if pesan := st.session_state.get("ai_pesan"):
+                st.info(pesan)
         x = _form(produk)
     with kanan:
         if not x["tujuan"]:
@@ -223,6 +372,13 @@ def halaman(produk, pic_produk, pindah, lihat, tombol_wa):
                 chips += "".join(f'<span class="alasan cek">! {e(c)}</span>' for c in cek)
                 tulis = f'<div class="tingkat">{label}</div><div class="nama">{e(p["nama"])}</div><div class="des">{e(p["deskripsi"])}</div><div>{chips}</div>'
                 st.markdown(tulis, unsafe_allow_html=True)
+                if p["kategori"] == "Kredit" and (hitung := perkiraan(p["id"], x)):
+                    teks, catatan_cicilan, berat = hitung
+                    if teks:
+                        st.markdown(f"**Perkiraan cicilan: {teks}**".replace("$", "\\$"))
+                    st.caption(catatan_cicilan)
+                    if berat:
+                        st.warning(f"Cicilan di atas {BATAS_WAJAR}% penghasilan. Pertimbangkan tenor lebih panjang atau dana lebih kecil.")
                 a, b = st.columns(2)
                 if a.button("Lihat detail →", key=f"rek_{p['id']}"):
                     lihat(p["id"], "rekomendasi")
@@ -232,4 +388,5 @@ def halaman(produk, pic_produk, pindah, lihat, tombol_wa):
             with st.expander(f"Belum memenuhi syarat ({len(gagal)})"):
                 for _, p, _, _, tidak, _ in gagal:
                     st.markdown(f"**{p['nama']}**: {'; '.join(tidak)}".replace("$", "\\$"))
-        st.caption("Panduan awal, bukan persetujuan produk. Keputusan mengikuti analisis dan ketentuan bank.")
+        st.caption("Panduan awal, bukan persetujuan produk. Cicilan belum termasuk biaya provisi, administrasi, dan asuransi. "
+                   "Keputusan mengikuti analisis dan ketentuan bank.")

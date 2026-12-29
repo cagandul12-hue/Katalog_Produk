@@ -97,6 +97,18 @@ Token sama seperti kata sandi: jangan ditulis di file yang di-upload. Jika kedal
 
 Aturan kelayakan dan urutan ada di `rekomendasi.py`. Hasilnya panduan awal, bukan persetujuan produk. Produk baru dari menu admin muncul berdasarkan tujuan yang dipilih, tanpa aturan khusus.
 
+## Perkiraan cicilan
+
+Di halaman Rekomendasi, produk kredit menampilkan perkiraan cicilan per bulan. Angka bunga untuk KUR, KUM, KSM, dan FLPP tertulis di `rekomendasi.py` (perbarui bila berubah). Untuk kredit lain, pengguna mengisi asumsi bunga. Penanda "di atas 35% penghasilan" adalah patokan umum, bukan ketentuan bank.
+
+## Isi form otomatis dengan AI (opsional)
+
+1. Daftar di [console.groq.com](https://console.groq.com) (paket gratis), buat API key.
+2. Di Streamlit **Settings > Secrets** tambahkan `GROQ_API_KEY = "kunci-anda"`.
+3. Opsional: `AI_MODEL` (bawaan `openai/gpt-oss-20b`).
+
+Tanpa kunci, kotak AI tidak ditampilkan. AI hanya mengisi form; produk tetap ditentukan aturan di `rekomendasi.py`. Jangan memasukkan data pribadi nasabah. Kuota gratis terbatas dan bisa berubah.
+
 ## Tombol email
 
 Tombol **Gmail** membuka jendela tulis email di Gmail dengan alamat tujuan dan subjek terisi. Pengunjung perlu masuk ke akun Google.
