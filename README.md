@@ -74,6 +74,7 @@ Ganti `assets/logo.png` atau `assets/banner.jpg` dengan nama file yang sama. Log
 1. Klik **Kelola produk** di bagian bawah halaman, atau buka alamat aplikasi ditambah `/kelola`.
 2. Masukkan PIN. Setelah 5 kali salah, login dikunci 5 menit.
 3. Tambah atau ubah produk, lalu **Simpan**.
+4. Untuk mengganti PIC beberapa produk sekaligus, pilih **Ganti PIC banyak produk**. Hanya data PIC yang berubah.
 
 ## Menyimpan perubahan web ke GitHub
 

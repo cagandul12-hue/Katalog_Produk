@@ -80,7 +80,7 @@ def _simpan(produk):
 def _berhasil(pesan):
     ke = " dan dikirim ke GitHub" if _github_aktif() else " (hanya di aplikasi, belum ke GitHub)"
     st.session_state.pesan = pesan + ke + "."
-    for kunci in [x for x in st.session_state if "_pic" in x or x.startswith("jumlah_pic")]:
+    for kunci in [x for x in st.session_state if "_pic" in x or x.startswith(("jumlah_pic", "massal_"))]:
         del st.session_state[kunci]
     st.rerun()
 
@@ -107,6 +107,79 @@ def _masuk():
             st.error("PIN salah.")
 
 
+def _rapikan_pic(pic_isi):
+    """Buang isian kosong, rapikan nomor, dan periksa. Mengembalikan (daftar_pic, pesan_salah)."""
+    pics, salah = [], ""
+    for x in pic_isi:
+        x = dict(x)
+        if not any(x.values()):
+            continue
+        x["wa"] = re.sub(r"\D", "", x["wa"])
+        if x["wa"].startswith("0"):
+            x["wa"] = "62" + x["wa"][1:]
+        if not x["nama"] or not (x["wa"] or x["email"]):
+            salah = "PIC perlu nama, dan nomor WhatsApp atau email."
+        elif x["wa"] and not 9 <= len(x["wa"]) <= 15:
+            salah = f"Nomor WhatsApp {x['nama']} tidak valid."
+        elif x["email"] and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", x["email"]):
+            salah = f"Format email {x['nama']} tidak valid."
+        pics.append(x)
+    return pics, salah
+
+
+def _isian_pic(lama, awalan):
+    """Kolom isian PIC, jumlahnya bisa ditambah."""
+    kunci_jumlah = f"jumlah_pic_{awalan}"
+    jumlah = st.session_state.setdefault(kunci_jumlah, max(2, len(lama)))
+    pic_isi = []
+    for n in range(jumlah):
+        isian = lama[n] if n < len(lama) else {}
+        if n % 2 == 0:
+            kolom = st.columns(2)
+        with kolom[n % 2]:
+            pic_isi.append({k: st.text_input(f"{label} PIC {n + 1}", isian.get(k, ""), key=f"{awalan}_{n}{k}").strip()
+                            for k, label in [("nama", "Nama"), ("jabatan", "Jabatan"), ("wa", "No. WhatsApp"), ("email", "Email")]})
+    st.button("Tambah PIC", icon=":material/person_add:", key=f"{awalan}_tambah",
+              on_click=lambda: st.session_state.update({kunci_jumlah: st.session_state[kunci_jumlah] + 1}))
+    return pic_isi
+
+
+def _pic_massal(produk):
+    """Ganti PIC beberapa produk sekaligus. Data lain tidak disentuh."""
+    peta = {p["id"]: p for p in produk}
+    nama = lambda i: peta[i]["nama"]
+    with st.container(border=True, key="form_produk"):
+        st.markdown("**1. Pilih produk**")
+        bagian = st.multiselect("Semua produk di bagian", list(dict.fromkeys(p["grup"] for p in produk)),
+                                placeholder="mis. UMKM & SME", key="massal_bagian")
+        satuan = st.multiselect("Produk tertentu", list(peta), format_func=nama, placeholder="mis. KUR, KUM", key="massal_satuan")
+        pilih = [i for i, p in peta.items() if p["grup"] in bagian or i in satuan]
+        if pilih:
+            st.caption(f"{len(pilih)} produk dipilih. PIC yang tampil sekarang:")
+            baris = [f"- {nama(i)}: {', '.join(x['nama'] for x in peta[i].get('pic', [])) or 'PIC bawaan'}" for i in pilih]
+            st.text("\n".join(baris))
+
+        st.markdown("**2. PIC yang baru**")
+        cara = st.radio("Pilihan", ["Isi PIC baru", "Kembalikan ke PIC bawaan"], key="massal_cara", label_visibility="collapsed")
+        pics, salah = [], ""
+        if cara == "Isi PIC baru":
+            punya = [i for i, p in peta.items() if p.get("pic")]
+            sumber = st.selectbox("Salin isian dari produk (opsional)", ["", *punya],
+                                  format_func=lambda i: nama(i) if i else "Isi sendiri", key="massal_sumber")
+            isi = _isian_pic(peta[sumber]["pic"] if sumber else [], f"massal_{sumber}")
+            pics, salah = _rapikan_pic(isi)
+            st.caption("PIC lama pada produk terpilih akan diganti seluruhnya.")
+
+        yakin = st.checkbox(f"Ya, ganti PIC pada {len(pilih)} produk", key="massal_yakin")
+        if st.button("Simpan PIC", type="primary", disabled=not (pilih and yakin), width="stretch", key="massal_simpan"):
+            if salah:
+                st.error(salah)
+            elif cara == "Isi PIC baru" and not pics:
+                st.error("Isi minimal satu PIC.")
+            elif _simpan([{**p, "pic": [dict(x) for x in pics]} if p["id"] in pilih else p for p in produk]):
+                _berhasil(f"PIC pada {len(pilih)} produk diganti")
+
+
 def halaman(produk, ikon_bawaan, pindah):
     if st.button("← Beranda"):
         pindah("home")
@@ -121,6 +194,12 @@ def halaman(produk, ikon_bawaan, pindah):
         st.caption("✅ Sinkron GitHub aktif.")
     else:
         st.warning("Sinkron GitHub belum aktif: perubahan bisa hilang saat aplikasi dimulai ulang. Lihat README.")
+
+    MASSAL = "Ganti PIC banyak produk"
+    if st.segmented_control("Menu", ["Edit satu produk", MASSAL], default="Edit satu produk",
+                            key="menu_admin", label_visibility="collapsed") == MASSAL:
+        _pic_massal(produk)
+        return
 
     BARU = "➕ Tambah produk baru"
     peta = {p["id"]: p for p in produk}
@@ -170,20 +249,7 @@ def halaman(produk, ikon_bawaan, pindah):
         simpan = st.button("Simpan", type="primary", key=k("simpan"), width="stretch")
 
     if simpan:
-        pics, salah_pic = [], ""
-        for x in pic_isi:
-            if not any(x.values()):
-                continue
-            x["wa"] = re.sub(r"\D", "", x["wa"])
-            if x["wa"].startswith("0"):
-                x["wa"] = "62" + x["wa"][1:]
-            if not x["nama"] or not (x["wa"] or x["email"]):
-                salah_pic = "PIC khusus perlu nama, dan nomor WhatsApp atau email."
-            elif x["wa"] and not 9 <= len(x["wa"]) <= 15:
-                salah_pic = "Nomor WhatsApp PIC tidak valid."
-            elif x["email"] and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", x["email"]):
-                salah_pic = "Format email PIC tidak valid."
-            pics.append(x)
+        pics, salah_pic = _rapikan_pic(pic_isi)
         if tujuan_baru.strip():
             tujuan = [*tujuan, tujuan_baru.strip()]
         if salah_pic:
