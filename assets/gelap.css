@@ -38,3 +38,14 @@
 [data-testid="stAlertContainer"] {background:#1A2540}
 [data-testid="stAlertContainer"] p {color:#E6ECF7!important}
 .stApp .st-key-hero .st-key-cta button p {color:#fff!important}
+
+/* Tabel perbandingan */
+.banding {background:#141D30; border-color:#2A3752}
+.stApp .banding th, .stApp .banding td {color:#DCE5F5; border-color:#2A3752}
+.stApp .banding tr > th:first-child {background:#1A2540; color:#E6ECF7}
+.stApp .banding thead th, .stApp .banding thead th:first-child {background:#22427F; color:#fff}
+.st-key-hitung_banding {background:#141D30}
+[data-testid="stMetric"] * {color:#E6ECF7}
+/* Kotak pilihan (Streamlit 1.69) */
+.stApp :is([data-testid="stSelectbox"],[data-testid="stMultiSelect"]) [role="group"] {background:#1A2540!important; border-color:#33425F!important; color:#E6ECF7}
+.stApp :is([data-testid="stSelectbox"],[data-testid="stMultiSelect"]) input {background:transparent!important}

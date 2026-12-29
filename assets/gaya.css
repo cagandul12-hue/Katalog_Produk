@@ -217,3 +217,19 @@
 @media (max-width:640px) {
  [class*="st-key-kartu_home_"] .stButton, [class*="st-key-kartu_cari_"] .stButton {margin-left:42px}
 }
+
+/* Tabel perbandingan produk */
+.banding {overflow-x:auto; border:1px solid #DCE2EE; border-radius:14px; background:#fff; margin:6px 0}
+.stApp .banding table {width:100%; border-collapse:collapse; margin:0; font-size:.86rem}
+.stApp .banding th, .stApp .banding td {border:0; border-bottom:1px solid #E8ECF4; padding:11px 14px; text-align:left; vertical-align:top; min-width:190px; color:#2B3550}
+.stApp .banding thead th {background:#003D79; color:#fff; font-size:.95rem}
+.stApp .banding tr > th:first-child {min-width:104px; width:130px; position:sticky; left:0; background:#F4F7FD; color:#0B1B36; font-weight:700}
+.stApp .banding thead th:first-child {background:#003D79}
+.stApp .banding ul {margin:0; padding-left:16px}
+.stApp .banding li {margin:0 0 4px; font-size:.86rem}
+.banding .kosong {color:#8A94AA}
+@media (max-width:640px) {
+ .stApp .banding th, .stApp .banding td {min-width:170px; padding:9px 10px; font-size:.8rem}
+ .stApp .banding tr > th:first-child {min-width:86px; width:86px}
+ .stApp .banding li {font-size:.8rem}
+}
