@@ -1,1 +1,1 @@
-streamlit>=1.55
+streamlit>=1.69

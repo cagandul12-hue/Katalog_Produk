@@ -3,6 +3,7 @@ from html import escape as e
 from pathlib import Path
 from urllib.parse import quote
 import streamlit as st
+import minat
 
 ROOT = Path(__file__).parent
 baca = lambda n: json.loads((ROOT / "data" / n).read_text(encoding="utf-8"))
@@ -34,9 +35,10 @@ def lihat(pid, asal="home"):
     pindah("produk", id=pid)
 
 
-def tombol_wa(pic, label, key, pesan="", lebar="content"):
+def tombol_wa(pic, label, key, pesan="", lebar="content", produk="beranda"):
     if pic["wa"].isdigit():
-        st.link_button(label, f"https://wa.me/{pic['wa']}?text={quote(pesan)}", key=key, width=lebar)
+        catat = {"on_click": minat.catat, "args": ("wa", produk)} if minat.aktif() else {}
+        st.link_button(label, f"https://wa.me/{pic['wa']}?text={quote(pesan)}", key=key, width=lebar, **catat)
     else:
         st.button(label, key=key, width=lebar, disabled=True, help="Isi nomor WhatsApp di data/info.json")
 
@@ -87,6 +89,8 @@ def beranda():
         if st.button("Temukan produk yang cocok →", key="cta"):
             pindah("rekomendasi")
     st.header("Produk & layanan")
+    if st.button("Bandingkan produk", key="ke_banding", icon=":material/compare_arrows:"):
+        pindah("banding")
     cari = st.text_input("Cari produk", placeholder="Cari produk, mis. QRIS, KPR, deposito", label_visibility="collapsed", key="r_cari")
     if cari.strip():
         kata = cari.lower().strip()
@@ -132,7 +136,7 @@ def kontak_samping(p):
         tulis(f'<div class="sales"><div class="avatar">{inisial}</div><div><b>{e(pic["nama"])}</b>'
               f'<span>{e(pic["jabatan"])}</span></div></div><div class="info">{info}</div>')
         with st.container(key=f"aksi{i}", horizontal=True, gap="small"):
-            tombol_wa(pic, "WhatsApp", f"pic_samping{i}", f"Halo, saya ingin tanya tentang {p['nama']}.", lebar="stretch")
+            tombol_wa(pic, "WhatsApp", f"pic_samping{i}", f"Halo, saya ingin tanya tentang {p['nama']}.", lebar="stretch", produk=p["id"])
             if surel:
                 st.link_button("Gmail", url_gmail(surel, subjek), key=f"gmail_samping{i}", width="stretch")
 
@@ -146,6 +150,7 @@ def produk():
             pindah("home")
         return
 
+    minat.catat_lihat(detail["id"])
     with st.container(key="remah", horizontal=True, vertical_alignment="center", gap="small"):
         if st.button("Beranda", key="remah_home", type="tertiary"):
             pindah("home")
@@ -183,13 +188,16 @@ def produk():
             if not detail.get("cara"):
                 st.caption("Belum ada rincian. Tanyakan ke PIC Sales.")
         tulis(f'<div class="catatan">{e(detail["ketentuan"])}</div>')
+        if st.button("Bandingkan dengan produk lain", key="banding_detail", icon=":material/compare_arrows:"):
+            st.session_state.r_banding = [detail["id"]]
+            pindah("banding")
         if detail.get("sumber"):
             st.link_button("Sumber informasi", detail["sumber"], icon=":material/open_in_new:", type="tertiary")
 
     # Tombol WhatsApp yang selalu terlihat di bawah layar HP.
     utama = pic_produk(detail)[0]
     if utama.get("wa", "").isdigit():
-        tombol_wa(utama, "Tanya via WhatsApp", "pic_melayang", f"Halo, saya ingin tanya tentang {detail['nama']}.", lebar="stretch")
+        tombol_wa(utama, "Tanya via WhatsApp", "pic_melayang", f"Halo, saya ingin tanya tentang {detail['nama']}.", lebar="stretch", produk=detail["id"])
 
     with samping:
         with st.container(key="detail_sales"):
@@ -205,6 +213,11 @@ def rekom():
     rekomendasi.halaman(PRODUK, pic_produk, pindah, lihat, tombol_wa)
 
 
+def banding():
+    import bandingkan
+    bandingkan.halaman(PRODUK, pindah, lihat)
+
+
 def kelola():
     import admin
     admin.halaman(PRODUK, GARIS, pindah)
@@ -214,6 +227,7 @@ HALAMAN = {
     "home": st.Page(beranda, title="PINTAR Mandiri", default=True),
     "produk": st.Page(produk, title="Detail produk", url_path="produk"),
     "rekomendasi": st.Page(rekom, title="Rekomendasi", url_path="rekomendasi"),
+    "banding": st.Page(banding, title="Bandingkan produk", url_path="bandingkan"),
     "admin": st.Page(kelola, title="Kelola produk", url_path="kelola"),
 }
 kini = st.navigation(list(HALAMAN.values()), position="hidden")

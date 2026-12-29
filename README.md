@@ -20,6 +20,8 @@
 | `app.py` | Halaman beranda, detail produk, dan navigasi |
 | `rekomendasi.py` | Form rekomendasi serta aturan kelayakan dan urutannya |
 | `admin.py` | Halaman Kelola produk |
+| `bandingkan.py` | Halaman bandingkan produk |
+| `minat.py` | Catatan minat nasabah |
 | `data/produk.json` | Data semua produk |
 | `data/info.json` | Kontak PIC Sales, footer, nama cabang |
 | `assets/` | Logo, banner, favicon, tampilan (`gaya.css`, `gelap.css`), posisi gulir (`gulir.js`) |
@@ -109,6 +111,37 @@ Di halaman Rekomendasi, produk kredit menampilkan perkiraan cicilan per bulan. A
 3. Opsional: `AI_MODEL` (bawaan `openai/gpt-oss-20b`).
 
 Tanpa kunci, kotak AI tidak ditampilkan. AI hanya mengisi form; produk tetap ditentukan aturan di `rekomendasi.py`. Jangan memasukkan data pribadi nasabah. Kuota gratis terbatas dan bisa berubah.
+
+## Bandingkan produk
+
+Tombol **Bandingkan produk** di beranda dan detail produk (alamat `/bandingkan`). Tampil berdampingan: limit, bunga, jangka waktu, agunan, syarat, biaya, dan perkiraan cicilan untuk 2–3 produk.
+
+## Catatan minat nasabah (Supabase)
+
+Mencatat produk yang dilihat dan klik tombol WhatsApp. Tidak ada data pribadi yang disimpan. Laporan ada di **Kelola produk > Laporan minat**.
+
+1. Buka proyek di [supabase.com](https://supabase.com), pilih **SQL Editor**, tempel lalu **Run**:
+
+```sql
+create table if not exists public.pintar_minat (
+  id bigint generated always as identity primary key,
+  waktu timestamptz not null default now(),
+  jenis text not null check (jenis in ('lihat','wa')),
+  produk text not null
+);
+alter table public.pintar_minat enable row level security;
+grant select, insert on public.pintar_minat to service_role;
+```
+
+2. Di **Settings > API Keys**, salin **Secret key** (`sb_secret_...`). Salin juga **Project URL**.
+3. Di Streamlit **Settings > Secrets** tambahkan:
+
+```toml
+SUPABASE_URL = "https://xxxx.supabase.co"
+SUPABASE_SECRET_KEY = "sb_secret_xxxx"
+```
+
+Secret key memberi akses penuh ke proyek Supabase: simpan hanya di Secrets. Proyek gratis yang tidak dipakai sekitar 7 hari bisa dijeda; pulihkan lewat dashboard. Angka dihitung per kunjungan, jadi anggap sebagai gambaran, bukan jumlah orang.
 
 ## Tombol email
 

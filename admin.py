@@ -2,6 +2,7 @@ import base64, hashlib, hmac, json, os, re, shutil, time
 import urllib.error, urllib.request
 from pathlib import Path
 import streamlit as st
+import minat
 
 DATA = Path(__file__).parent / "data" / "produk.json"
 KATEGORI = ["Simpanan", "Kredit", "Kartu", "Investasi & Asuransi", "Digital & Merchant", "Wealth Management", "Layanan Bisnis", "Transaksi & Layanan"]
@@ -196,8 +197,13 @@ def halaman(produk, ikon_bawaan, pindah):
         st.warning("Sinkron GitHub belum aktif: perubahan bisa hilang saat aplikasi dimulai ulang. Lihat README.")
 
     MASSAL = "Ganti PIC banyak produk"
-    if st.segmented_control("Menu", ["Edit satu produk", MASSAL], default="Edit satu produk",
-                            key="menu_admin", label_visibility="collapsed") == MASSAL:
+    LAPORAN = "Laporan minat"
+    menu = st.segmented_control("Menu", ["Edit satu produk", MASSAL, LAPORAN], default="Edit satu produk",
+                                key="menu_admin", label_visibility="collapsed")
+    if menu == LAPORAN:
+        minat.laporan(produk)
+        return
+    if menu == MASSAL:
         _pic_massal(produk)
         return
 

@@ -450,7 +450,7 @@ def halaman(produk, pic_produk, pindah, lihat, tombol_wa):
                 if a.button("Lihat detail →", key=f"rek_{p['id']}"):
                     lihat(p["id"], "rekomendasi")
                 with b:
-                    tombol_wa(pic_produk(p)[0], "Tanya PIC", f"wa_{p['id']}", f"Halo, saya ingin tanya tentang {p['nama']}.")
+                    tombol_wa(pic_produk(p)[0], "Tanya PIC", f"wa_{p['id']}", f"Halo, saya ingin tanya tentang {p['nama']}.", produk=p["id"])
         if gagal:
             with st.expander(f"Belum memenuhi syarat ({len(gagal)})"):
                 for _, p, _, _, tidak, _ in gagal:
