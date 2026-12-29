@@ -101,6 +101,20 @@
    "Lewat cabang, Livin' by Mandiri, atau Kopra (sesuai jenis nasabah)",
    "Lengkapi identitas dan legalitas",
    "Lakukan setoran awal"
+  ],
+  "pic": [
+   {
+    "nama": "Endang",
+    "jabatan": "Branch Operation Manager (BOM)",
+    "wa": "6287812850287",
+    "email": ""
+   },
+   {
+    "nama": "Khera Alfiani",
+    "jabatan": "Customer Service Supervisor (CSSvp)",
+    "wa": "6281905352779",
+    "email": ""
+   }
   ]
  },
  {
@@ -134,6 +148,20 @@
   ],
   "cara": [
    "Cabang, Livin' (bmri.id/bukadeposito), atau Kopra"
+  ],
+  "pic": [
+   {
+    "nama": "Endang",
+    "jabatan": "Branch Operation Manager (BOM)",
+    "wa": "6287812850287",
+    "email": ""
+   },
+   {
+    "nama": "Khera Alfiani",
+    "jabatan": "Customer Service Supervisor (CSSvp)",
+    "wa": "6281905352779",
+    "email": ""
+   }
   ]
  },
  {
@@ -1230,7 +1258,21 @@
   ],
   "ikon": "verified",
   "sumber": "https://www.bankmandiri.co.id/bank-garansi",
-  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "pic": [
+   {
+    "nama": "Endang",
+    "jabatan": "Branch Operation Manager (BOM)",
+    "wa": "6287812850287",
+    "email": ""
+   },
+   {
+    "nama": "Khera Alfiani",
+    "jabatan": "Customer Service Supervisor (CSSvp)",
+    "wa": "6281905352779",
+    "email": ""
+   }
+  ]
  },
  {
   "id": "trade",
@@ -1530,7 +1572,21 @@
   ],
   "ikon": "savings",
   "sumber": "https://www.bankmandiri.co.id/en/deposito-valas1",
-  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas."
+  "ketentuan": "Diringkas dari situs/dokumen resmi Bank Mandiri. Syarat, bunga, dan biaya dapat berubah; konfirmasi ke petugas.",
+  "pic": [
+   {
+    "nama": "Endang",
+    "jabatan": "Branch Operation Manager (BOM)",
+    "wa": "6287812850287",
+    "email": ""
+   },
+   {
+    "nama": "Khera Alfiani",
+    "jabatan": "Customer Service Supervisor (CSSvp)",
+    "wa": "6281905352779",
+    "email": ""
+   }
+  ]
  },
  {
   "id": "simakmur",
