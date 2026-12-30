@@ -196,10 +196,6 @@ def produk():
         tulis(f'<div class="kepala"><div class="ikon besar">{ikon(detail)}</div><div>'
               f'<span class="lencana">{e(detail["grup"])}</span><h1>{e(detail["nama"])}</h1>'
               f'<p>{e(detail["deskripsi"])}</p></div></div>')
-        pesan = pesan_bagikan(detail)
-        st.link_button("Bagikan ke WhatsApp", f"https://wa.me/?text={quote(pesan)}", key="wa_bagikan")
-        with st.expander("Lihat atau salin pesannya"):
-            st.code(pesan, language=None, wrap_lines=True)
         tulis("".join(f'<div class="sorot">{e(x)}</div>' for x in detail.get("fitur", [])).replace("$", "&#36;"))
         ringkas, syarat, cara = st.tabs(["Ringkasan", "Syarat & biaya", "Cara pengajuan"])
         with ringkas:
@@ -234,6 +230,10 @@ def produk():
         if st.button("Kembali ke rekomendasi" if asal == "rekomendasi" else "Kembali ke beranda", key="kembali",
                      icon=":material/arrow_back:", width="stretch"):
             pindah(asal)
+        pesan = pesan_bagikan(detail)
+        st.link_button("Bagikan ke WhatsApp", f"https://wa.me/?text={quote(pesan)}", key="wa_bagikan", width="stretch")
+        with st.expander("Lihat atau salin pesan"):
+            st.code(pesan, language=None, wrap_lines=True)
 
 
 def rekom():
