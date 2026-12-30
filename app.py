@@ -1,7 +1,7 @@
 import base64, json
 from html import escape as e
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 import streamlit as st
 import minat
 
@@ -141,6 +141,30 @@ def kontak_samping(p):
                 st.link_button("Gmail", url_gmail(surel, subjek), key=f"gmail_samping{i}", width="stretch")
 
 
+def link_produk(pid):
+    """Alamat halaman produk. APP_URL di Secrets dipakai bila diisi."""
+    try:
+        dasar = str(st.secrets["APP_URL"]).strip().rstrip("/")
+    except Exception:
+        u = urlsplit(st.context.url or "")
+        dasar = f"{u.scheme}://{u.netloc}" if u.netloc else ""
+    return f"{dasar}/produk?id={quote(pid)}" if dasar else ""
+
+
+def pesan_bagikan(p):
+    """Ringkasan produk siap kirim lewat WhatsApp (*teks* tampil tebal)."""
+    baris = [f"*{p['nama']}*", p["deskripsi"]]
+    for judul, isi in (("Keunggulan", p.get("fitur", [])[:4]), ("Syarat & dokumen", p.get("syarat", [])[:8])):
+        if isi:
+            baris += ["", f"*{judul}:*", *[f"- {x}" for x in isi]]
+    if tautan := link_produk(p["id"]):
+        baris += ["", "Info lengkap:", tautan]
+    pic = pic_produk(p)[0]
+    kontak = f"Hubungi: {pic['nama']}" + (f" (https://wa.me/{pic['wa']})" if pic.get("wa", "").isdigit() else "")
+    baris += ["", kontak, "_Syarat, bunga, dan biaya dapat berubah. Konfirmasi ke petugas._"]
+    return "\n".join(baris)
+
+
 def produk():
     detail = next((p for p in PRODUK if p["id"] == st.query_params.get("id")), None)
     asal = st.session_state.get("asal", "home")
@@ -172,6 +196,10 @@ def produk():
         tulis(f'<div class="kepala"><div class="ikon besar">{ikon(detail)}</div><div>'
               f'<span class="lencana">{e(detail["grup"])}</span><h1>{e(detail["nama"])}</h1>'
               f'<p>{e(detail["deskripsi"])}</p></div></div>')
+        pesan = pesan_bagikan(detail)
+        st.link_button("Bagikan ke WhatsApp", f"https://wa.me/?text={quote(pesan)}", key="wa_bagikan")
+        with st.expander("Lihat atau salin pesannya"):
+            st.code(pesan, language=None, wrap_lines=True)
         tulis("".join(f'<div class="sorot">{e(x)}</div>' for x in detail.get("fitur", [])).replace("$", "&#36;"))
         ringkas, syarat, cara = st.tabs(["Ringkasan", "Syarat & biaya", "Cara pengajuan"])
         with ringkas:

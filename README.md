@@ -143,6 +143,10 @@ SUPABASE_SECRET_KEY = "sb_secret_xxxx"
 
 Secret key memberi akses penuh ke proyek Supabase: simpan hanya di Secrets. Proyek gratis yang tidak dipakai sekitar 7 hari bisa dijeda; pulihkan lewat dashboard. Angka dihitung per kunjungan, jadi anggap sebagai gambaran, bukan jumlah orang.
 
+## Bagikan ke WhatsApp
+
+Di detail produk, tombol **Bagikan ke WhatsApp** menyiapkan pesan berisi ringkasan, syarat, link produk, dan kontak PIC; pengirim tinggal memilih penerima. Bila link di pesan salah, isi `APP_URL = "https://nama-app.streamlit.app"` di Secrets.
+
 ## Tombol email
 
 Tombol **Gmail** membuka jendela tulis email di Gmail dengan alamat tujuan dan subjek terisi. Pengunjung perlu masuk ke akun Google.
