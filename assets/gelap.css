@@ -49,3 +49,6 @@
 /* Kotak pilihan (Streamlit 1.69) */
 .stApp :is([data-testid="stSelectbox"],[data-testid="stMultiSelect"]) [role="group"] {background:#1A2540!important; border-color:#33425F!important; color:#E6ECF7}
 .stApp :is([data-testid="stSelectbox"],[data-testid="stMultiSelect"]) input {background:transparent!important}
+
+/* Kotak salin pesan */
+.stApp [data-testid="stCode"] pre, .stApp [data-testid="stCode"] code {background:#1A2540!important; color:#E6ECF7!important}
