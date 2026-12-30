@@ -233,3 +233,6 @@
  .stApp .banding tr > th:first-child {min-width:86px; width:86px}
  .stApp .banding li {font-size:.8rem}
 }
+/* Tombol bagikan: logo dan tulisan di tengah */
+.st-key-wa_bagikan a {justify-content:center}
+.st-key-wa_bagikan a > * {flex:0 0 auto; width:auto}
